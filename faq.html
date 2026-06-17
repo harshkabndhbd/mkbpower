@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | MKB Power Construction Pvt. Ltd.</title>
+    <style>
+        /* ==========================================================================
+           1. MASTER DARK BLUEPRINT VARIABLE REGISTER
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        :root {
+            --primary: #ff5722; 
+            --primary-glow: rgba(255, 87, 34, 0.4);
+            --bg-dark: #060c16; 
+            --bg-deep: #03070f;
+            --bg-card: #0d1726; 
+            --border: rgba(255, 255, 255, 0.07); 
+            --text-main: #ffffff; 
+            --text-muted: #94a3b8; 
+            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        html, body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-stack);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .section-padding { padding: 140px 0; }
+        
+        .ui-tag {
+            display: inline-block;
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .ui-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 25px;
+        }
+
+        /* ==========================================================================
+           2. NAVIGATION DECK (SHIFTED WHY MKB INTO TOGGLE PANELS)
+           ========================================================================== */
+        .site-header {
+            background-color: rgba(6, 12, 22, 0.95); 
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(16px);
+        }
+        
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px;
+            padding-left: 40px;
+        }
+        @media (max-width: 768px) { .header-flex { padding-left: 20px; } }
+        
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-family: monospace;
+            flex-shrink: 0;
+        }
+        .logo span {
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary-glow);
+        }
+        
+        .nav-navbar-container {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-grow: 1;
+            height: 100%;
+        }
+        
+        .nav-navbar {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            margin-right: 45px;
+        }
+        @media (max-width: 1024px) { .nav-navbar { display: none; } }
+
+        .nav-navbar a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.25s ease;
+        }
+        .nav-navbar a:hover, .nav-navbar a.active-link {
+            color: var(--primary);
+        }
+
+        .hamburger-menu-trigger {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 90px;
+            height: 90px;
+            background-color: transparent;
+            border-left: 1px solid var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+        .hamburger-menu-trigger:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+        
+        .hamburger-icon-mesh {
+            width: 24px;
+            height: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .hamburger-icon-mesh span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        /* Slide Panel Drawer holding newly shifted elements */
+        .slide-right-drawer-panel {
+            position: fixed;
+            top: 0;
+            right: -420px; 
+            width: 420px;
+            height: 100vh;
+            background-color: var(--bg-card);
+            border-left: 1px solid var(--border);
+            z-index: 3000;
+            padding: 60px 50px;
+            box-shadow: -20px 0 60px rgba(0,0,0,0.7);
+            transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .slide-right-drawer-panel.is-visible { right: 0; }
+        .drawer-close-btn { align-self: flex-end; font-size: 1.8rem; color: var(--text-muted); cursor: pointer; margin-bottom: 50px; line-height: 1; }
+        .drawer-close-btn:hover { color: var(--primary); }
+        
+        .drawer-nav-links { display: flex; flex-direction: column; gap: 24px; margin-bottom: 50px; border-bottom: 1px solid var(--border); padding-bottom: 40px; }
+        .drawer-nav-links a { color: var(--text-main); font-size: 1.4rem; font-weight: 700; text-decoration: none; transition: var(--transition); }
+        .drawer-nav-links a:hover { color: var(--primary); padding-left: 10px; }
+        .drawer-nav-links a span { color: var(--primary); font-size: 1rem; margin-left: 8px; }
+
+        .drawer-corporate-info h5 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; color: var(--primary); margin-bottom: 20px; }
+        .drawer-corporate-info p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.8; margin-bottom: 10px; }
+        
+        .drawer-dim-backdrop {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-color: rgba(3, 6, 17, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 2900; opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+        }
+        .drawer-dim-backdrop.is-visible { opacity: 1; pointer-events: auto; }
+
+        /* ==========================================================================
+           3. HERO VIEWPORT PANEL
+           ========================================================================== */
+        .hero-section {
+            position: relative;
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(rgba(6, 12, 22, 0.8), rgba(6, 12, 22, 0.95)),
+                        url('https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1920&q=95') no-repeat center center/cover;
+        }
+        .hero-container-inner { position: relative; z-index: 10; max-width: 960px; }
+        .hero-section h1 { font-size: 4rem; font-weight: 900; line-height: 1.1; letter-spacing: -1px; margin-bottom: 20px; }
+        .hero-paragraph { font-size: 1.3rem; color: var(--text-muted); max-width: 750px; line-height: 1.6; }
+
+        /* ==========================================================================
+           4. DUAL PHOTO ACCORDION AREA MESH (REF: IMAGE_97EEF1.JPG)
+           ========================================================================== */
+        .faq-split-mesh {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 60px;
+            align-items: flex-start;
+        }
+        
+        /* Left Hand Double Image Box Setup */
+        .faq-visual-composite {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            height: 520px;
+        }
+        .faq-frame-node {
+            width: 100%;
+            height: 100%;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        .faq-frame-node img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        .faq-frame-node:hover img {
+            transform: scale(1.03);
+        }
+
+        /* Right Hand Custom Accordion Deck */
+        .faq-accordion-deck {
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid var(--border);
+        }
+        .faq-accordion-item {
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+        }
+        .faq-accordion-header {
+            padding: 26px 10px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            transition: color 0.3s;
+        }
+        .faq-accordion-header:hover {
+            color: var(--primary);
+        }
+        .faq-accordion-arrow {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .faq-accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 10px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            transition: max-height 0.4s cubic-bezier(0, 1, 0, 1);
+        }
+        
+        /* Active Expansion Trigger States */
+        .faq-accordion-item.is-open {
+            border-bottom-color: rgba(255, 87, 34, 0.3);
+        }
+        .faq-accordion-item.is-open .faq-accordion-header {
+            color: var(--primary);
+        }
+        .faq-accordion-item.is-open .faq-accordion-arrow {
+            transform: rotate(180px);
+            color: var(--primary);
+        }
+        .faq-accordion-item.is-open .faq-accordion-content {
+            max-height: 300px;
+            padding-bottom: 30px;
+            transition: max-height 0.4s cubic-bezier(1, 0, 1, 0);
+        }
+
+        @media (max-width: 992px) {
+            .faq-split-mesh { grid-template-columns: 1fr; }
+            .faq-visual-composite { height: 350px; }
+        }
+
+        /* ==========================================================================
+           5. SYSTEM FOOTERS
+           ========================================================================== */
+        .global-contact-ribbon { background-color: var(--primary); color: #ffffff; padding: 40px 0; }
+        .ribbon-container-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 40px; }
+        .ribbon-data-node { flex: 1; min-width: 280px; display: flex; align-items: center; gap: 20px; font-size: 1.25rem; font-weight: 600; }
+        .ribbon-circle-icon { background-color: rgba(255, 255, 255, 0.16); width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+        .ribbon-data-node a { color: #ffffff; text-decoration: none; }
+        
+        .mega-footer-section { background-color: var(--bg-deep); border-top: 1px solid var(--border); padding: 100px 0; }
+        .footer-system-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 60px; }
+        .footer-data-col h4 { font-size: 1.15rem; font-weight: 700; margin-bottom: 35px; color: var(--text-main); position: relative; text-transform: uppercase; }
+        .footer-data-col h4::after { content: ''; position: absolute; left: 0; bottom: -10px; width: 30px; height: 2px; background-color: var(--primary); }
+        .footer-data-col p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.8; }
+        .footer-data-col ul { list-style: none; }
+        .footer-data-col ul li { margin-bottom: 16px; font-size: 0.95rem; display: flex; align-items: center; }
+        .footer-data-col ul li a { color: var(--text-muted); text-decoration: none; }
+        .footer-arrow { color: var(--primary); margin-right: 12px; font-weight: bold; }
+        .baseline-copyright-bar { background-color: #02040a; padding: 35px 0; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-muted); text-align: center; }
+    </style>
+</head>
+<body>
+
+    <div class="drawer-dim-backdrop" id="drawerBackdrop"></div>
+
+    <!-- Toggle drawer links with shifted Why MKB & new FAQ target entries -->
+    <div class="slide-right-drawer-panel" id="rightDrawerPanel">
+        <div class="drawer-close-btn" id="drawerCloseBtn">✕</div>
+        <nav class="drawer-nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="services.html">Our Services</a>
+            <a href="products.html">Our Products</a>
+            <a href="why-mkb.html">Why MKB <span>•</span></a>
+            <a href="faq.html" class="active-link">FAQ</a>
+            <a href="careers.html">Careers <span>•</span></a>
+            <a href="blog.html">Blog <span>•</span></a>
+            <a href="team.html">Our Team <span>•</span></a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+        <div class="drawer-corporate-info">
+            <h5>MKB Power Operations</h5>
+            <p>U-454, P.C. Colony, Kankarbagh,</p>
+            <p>Patna, Bihar - 800020</p>
+        </div>
+    </div>
+
+    <!-- Correct Header Grid Architecture minus Why MKB entry -->
+    <header class="site-header">
+        <div class="header-flex">
+            <a href="index.html" class="logo">MKB <span>POWER</span></a>
+            <div class="nav-navbar-container">
+                <nav class="nav-navbar">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="services.html">Services</a>
+                    <a href="products.html">Our Products</a>
+                    <a href="contact.html">Contact Us</a>
+                </nav>
+                
+                <div class="hamburger-menu-trigger" id="drawerOpenBtn">
+                    <div class="hamburger-icon-mesh">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-container-inner">
+                    <span class="ui-tag">Knowledge Base</span>
+                    <h1>Frequently Asked Questions</h1>
+                    <p class="hero-paragraph">Clear operational parameters, safety frameworks, and compliance inquiries detailing our turnkey installation capabilities.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5 Question Accordion Block Grid (Ref: image_97eef1.jpg) -->
+        <section class="section-padding container faq-split-mesh">
+            
+            <!-- Left Side Dual Composite Image Module -->
+            <div class="faq-visual-composite">
+                <div class="faq-frame-node">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=350&q=90" alt="Architectural Building Glazing">
+                </div>
+                <div class="faq-frame-node">
+                    <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=350&q=90" alt="Rigging Operations Specialist">
+                </div>
+            </div>
+
+            <!-- Right Side Accordion Lists -->
+            <div class="faq-accordion-deck">
+                <!-- Question 1 -->
+                <div class="faq-accordion-item is-open">
+                    <div class="faq-accordion-header" onclick="toggleFaqAccordion(this)">
+                        <span>What services does your construction company offer?</span>
+                        <span class="faq-accordion-arrow">&#8744;</span>
+                    </div>
+                    <div class="faq-accordion-content">
+                        MKB Power Construction Pvt. Ltd. provides Class-I turnkey engineering solutions specializing in high-voltage grid substations expansion, overhead transmission line networks, associated civil yard foundations, and industrial custom mild steel galvanization procedures.
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="faq-accordion-item">
+                    <div class="faq-accordion-header" onclick="toggleFaqAccordion(this)">
+                        <span>How do you ensure the quality of your work?</span>
+                        <span class="faq-accordion-arrow">&#8744;</span>
+                    </div>
+                    <div class="faq-accordion-content">
+                        We deploy certified technical inspectors across all setup phases, perform comprehensive material stress calculations, and utilize concrete assets cast straight within our native manufacturing yards under ISO testing bounds.
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="faq-accordion-item">
+                    <div class="faq-accordion-header" onclick="toggleFaqAccordion(this)">
+                        <span>What is the typical timeline for completing a project?</span>
+                        <span class="faq-accordion-arrow">&#8744;</span>
+                    </div>
+                    <div class="faq-accordion-content">
+                        Project scopes dictate scheduling models. Small bay additions track closure metrics within 60 to 90 days, while large topographic cross-border transmission corridors run over structured 12 to 18-month execution lines.
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="faq-accordion-item">
+                    <div class="faq-accordion-header" onclick="toggleFaqAccordion(this)">
+                        <span>Can you help with obtaining permits and approvals?</span>
+                        <span class="faq-accordion-arrow">&#8744;</span>
+                    </div>
+                    <div class="faq-accordion-content">
+                        Yes, as a recognized Class-I contractor operations group, our regulatory division handles geo-technical compliance logs, state safety clearance registrations, and electricity board clearance processes directly.
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="faq-accordion-item">
+                    <div class="faq-accordion-header" onclick="toggleFaqAccordion(this)">
+                        <span>How do you ensure the project stays within budget?</span>
+                        <span class="faq-accordion-arrow">&#8744;</span>
+                    </div>
+                    <div class="faq-accordion-content">
+                        By manufacturing core structural items internally (such as pre-stressed concrete poles and customized steel brackets) we insulate clients from third-party hardware markups and unexpected material supply cost fluctuations.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Global Contact Strip -->
+        <section class="global-contact-ribbon">
+            <div class="container ribbon-container-flex">
+                <div class="ribbon-data-node"><div class="ribbon-circle-icon">✉</div><a href="mailto:info@mkbpower.in">info@mkbpower.in</a></div>
+                <div class="ribbon-data-node"><div class="ribbon-circle-icon">📞</div><a href="tel:06122365515">0612 - 2365515</a></div>
+                <div class="ribbon-data-node"><div class="ribbon-circle-icon">🏠</div><span>Kankarbagh, Patna</span></div>
+            </div>
+        </section>
+
+        <section class="mega-footer-section">
+            <div class="container footer-system-grid">
+                <div class="footer-data-col">
+                    <h4>Office Address</h4>
+                    <p style="color: var(--text-main); font-weight: 600;">U-454, P.C. COLONY, KANKARBAGH, PATNA-800020, BIHAR (INDIA).</p>
+                </div>
+                <div class="footer-data-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><span class="footer-arrow">&gt;</span><a href="services.html">EPC for Grid Substation</a></li>
+                        <li><span class="footer-arrow">&gt;</span><a href="services.html">Transmission Line</a></li>
+                        <li><span class="footer-arrow">&gt;</span><a href="services.html">Associated Civil Works</a></li>
+                    </ul>
+                </div>
+                <div class="footer-data-col">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><span class="footer-arrow">&gt;</span><a href="products.html">PSC Poles</a></li>
+                        <li><span class="footer-arrow">&gt;</span><a href="products.html">Fabrication & Galvanization</a></li>
+                    </ul>
+                </div>
+                <div class="footer-data-col">
+                    <h4>Get In Touch</h4>
+                    <ul>
+                        <li style="color: var(--text-muted); margin-bottom: 12px;"><span class="footer-arrow">📞</span>0612 - 2365515</li>
+                        <li style="color: var(--text-muted);"><span class="footer-arrow">✉</span>info@mkbpower.in</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="baseline-copyright-bar"><div class="container"><p>&copy; 2026 MKB Power Construction Pvt. Ltd. All Rights Reserved.</p></div></footer>
+
+    <script>
+        // Drawer Navigation Logic
+        const openDrawerBtn = document.getElementById('drawerOpenBtn');
+        const closeDrawerBtn = document.getElementById('drawerCloseBtn');
+        const drawerPanel = document.getElementById('rightDrawerPanel');
+        const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+        openDrawerBtn.addEventListener('click', (e) => {
+            e.stopPropagation(); drawerPanel.classList.add('is-visible'); drawerBackdrop.classList.add('is-visible');
+        });
+        closeDrawerBtn.addEventListener('click', () => {
+            drawerPanel.classList.remove('is-visible'); drawerBackdrop.classList.remove('is-visible');
+        });
+        drawerBackdrop.addEventListener('click', () => {
+            drawerPanel.classList.remove('is-visible'); drawerBackdrop.classList.remove('is-visible');
+        });
+
+        // Accordion Expansion Script Engine
+        function toggleFaqAccordion(header) {
+            const currentItem = header.parentElement;
+            const isOpen = currentItem.classList.contains('is-open');
+            
+            // Shutting other down before opening selection
+            document.querySelectorAll('.faq-accordion-item').forEach(item => item.classList.remove('is-open'));
+            
+            if (!isOpen) {
+                currentItem.classList.add('is-open');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MKB Power Construction Pvt. Ltd. | Turnkey EPC Engineering</title>
+    <style>
+        /* ==========================================================================
+           1. MASTER CORE CONFIGURATION & STYLING ARCHITECTURE
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        :root {
+            --primary: #ff5722;
+            --primary-glow: rgba(255, 87, 34, 0.4);
+            --bg-dark: #060c16;
+            --bg-deep: #03070f;
+            --bg-card: #0d1726;
+            --border: rgba(255, 255, 255, 0.07);
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        html,
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-stack);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .section-padding {
+            padding: 120px 0;
+        }
+
+        .ui-tag {
+            display: inline-block;
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .ui-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 25px;
+        }
+
+        /* ==========================================================================
+           2. NAVIGATION DECK (SYNCHRONIZED WITH DRAWER MENUS)
+           ========================================================================== */
+        .site-header {
+            background-color: rgba(6, 12, 22, 0.95);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(16px);
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px;
+            padding-left: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .header-flex {
+                padding-left: 20px;
+            }
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-family: monospace;
+            flex-shrink: 0;
+        }
+
+        .logo span {
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .nav-navbar-container {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-grow: 1;
+            height: 100%;
+        }
+
+        .nav-navbar {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            margin-right: 45px;
+        }
+
+        @media (max-width: 1024px) {
+            .nav-navbar {
+                display: none;
+            }
+        }
+
+        .nav-navbar a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.25s ease;
+        }
+
+        .nav-navbar a:hover,
+        .nav-navbar a.active-link {
+            color: var(--primary);
+        }
+
+        .hamburger-menu-trigger {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 90px;
+            height: 90px;
+            background-color: transparent;
+            border-left: 1px solid var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .hamburger-menu-trigger:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .hamburger-icon-mesh {
+            width: 24px;
+            height: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .hamburger-icon-mesh span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .slide-right-drawer-panel {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 420px;
+            height: 100vh;
+            background-color: var(--bg-card);
+            border-left: 1px solid var(--border);
+            z-index: 3000;
+            padding: 60px 50px;
+            box-shadow: -20px 0 60px rgba(0, 0, 0, 0.7);
+            transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .slide-right-drawer-panel.is-visible {
+            right: 0;
+        }
+
+        .drawer-close-btn {
+            align-self: flex-end;
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            margin-bottom: 50px;
+            line-height: 1;
+        }
+
+        .drawer-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-bottom: 50px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 40px;
+        }
+
+        .drawer-nav-links a {
+            color: var(--text-main);
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .drawer-nav-links a:hover {
+            color: var(--primary);
+            padding-left: 10px;
+        }
+
+        .drawer-nav-links a span {
+            color: var(--primary);
+            font-size: 1rem;
+            margin-left: 8px;
+        }
+
+        .drawer-close-btn:hover {
+            color: var(--primary);
+        }
+
+        .drawer-dim-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(3, 6, 17, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 2900;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .drawer-dim-backdrop.is-visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* ==========================================================================
+           3. HERO VIEWPORT PANEL WITH LOOPING MARQUEE
+           ========================================================================== */
+        .hero-section {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(rgba(6, 12, 22, 0.7), rgba(6, 12, 22, 0.95)),
+                url('https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1920&q=95') no-repeat center center/cover;
+            overflow: hidden;
+        }
+
+        .hero-container-inner {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+        }
+
+        .hero-section h1 {
+            font-size: 4.8rem;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 30px;
+        }
+
+        .hero-paragraph {
+            font-size: 1.35rem;
+            color: var(--text-muted);
+            margin-bottom: 45px;
+            max-width: 820px;
+            line-height: 1.6;
+        }
+
+        .marquee-track-wrapper {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            display: flex;
+            user-select: none;
+            padding: 30px 0;
+            margin-top: 15px;
+        }
+
+        .marquee-content-container {
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+            justify-content: space-around;
+            min-width: 100%;
+            animation: infiniteMarqueeLeft 75s linear infinite;
+        }
+
+        .marquee-content-container h2 {
+            font-size: 14rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.15);
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            display: inline-block;
+            padding: 0 80px;
+        }
+
+        @keyframes infiniteMarqueeLeft {
+            0% {
+                transform: translateX(0%);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* ==========================================================================
+           4. CONSTRUCTION SERVICES CAROUSEL INTERACTIVE SLIDER STYLING
+           ========================================================================== */
+        .services-header-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 60px;
+        }
+
+        .slider-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .slider-arrow-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            font-size: 1.4rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            user-select: none;
+            z-index: 10;
+        }
+
+        .slider-arrow-btn:hover {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px var(--primary-glow);
+            transform: translateY(-2px);
+        }
+
+        .slider-viewport {
+            width: 100%;
+            overflow: hidden;
+            padding: 10px 0;
+        }
+
+        .slider-track {
+            display: flex;
+            gap: 30px;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
+        }
+
+        .matrix-component-card {
+            flex: 0 0 calc(33.333% - 20px);
+            min-width: 350px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            transition: var(--transition);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-photo-frame {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .card-content-pane {
+            padding: 40px;
+        }
+
+        .card-hover-popup-mask {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(6, 12, 22, 0.94);
+            backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 20;
+            text-align: center;
+        }
+
+        .matrix-component-card:hover .card-hover-popup-mask {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .popup-action-btn {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 14px 32px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px var(--primary-glow);
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .popup-action-btn:hover {
+            background-color: #e44d1c;
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           5. RECENT PROJECTS PORTFOLIO ARCHITECTURE
+           ========================================================================== */
+        .projects-showcase-section {
+            background-color: var(--bg-deep);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 40px;
+        }
+
+        .project-showcase-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .project-photo-wrapper {
+            width: 100%;
+            height: 260px;
+            overflow: hidden;
+            position: relative;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .project-photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .project-meta-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: rgba(6, 12, 22, 0.85);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--primary);
+            text-transform: uppercase;
+            backdrop-filter: blur(8px);
+            z-index: 10;
+        }
+
+        .project-content-pane {
+            padding: 40px;
+        }
+
+        .project-spec-row {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .project-hover-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(3, 7, 15, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+            z-index: 15;
+        }
+
+        .project-showcase-card:hover .project-hover-overlay {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* ==========================================================================
+           6. PIPELINE TIMELINE, BLUEPRINT FEATURE CARDS & ANIMATED COUNTERS
+           ========================================================================== */
+        .process-timeline-section {
+            background-color: var(--bg-dark);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .process-flow-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .process-step-node {
+            flex: 1;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .process-step-node:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .process-img-frame {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .process-img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .process-badge-overlay {
+            position: absolute;
+            bottom: -20px;
+            right: 25px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 800;
+            font-family: monospace;
+            box-shadow: 0 4px 10px var(--primary-glow);
+            z-index: 10;
+        }
+
+        .process-body-pane {
+            padding: 35px 30px;
+        }
+
+        .blueprint-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 35px;
+        }
+
+        .blueprint-feature-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 60px 45px;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+            z-index: 1;
+        }
+
+        .blueprint-feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.04;
+            mix-blend-mode: luminosity;
+            z-index: -2;
+            transition: var(--transition);
+        }
+
+        .blueprint-feature-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(255, 255, 255, 0.003) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.003) 1px, transparent 1px);
+            background-size: 25px 25px;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .card-optimized::before {
+            background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80');
+        }
+
+        .card-growth::before {
+            background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80');
+        }
+
+        .card-contracting::before {
+            background-image: url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=80');
+        }
+
+        .blueprint-feature-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 35px 70px rgba(0, 0, 0, 0.65);
+        }
+
+        .blueprint-feature-card:hover::before {
+            opacity: 0.12;
+            transform: scale(1.04);
+        }
+
+        .metrics-counter-banner {
+            background-color: var(--bg-deep);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 95px 0;
+        }
+
+        .counter-layout-matrix {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .counter-node-item {
+            position: relative;
+            padding: 10px 20px;
+        }
+
+        .counter-node-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: -20px;
+            top: 15%;
+            width: 1px;
+            height: 70%;
+            background-color: var(--border);
+        }
+
+        .counter-number-value {
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: var(--text-main);
+            font-family: monospace;
+            line-height: 1;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        /* ==========================================================================
+           7. CONVERSION PLAN PROPOSITION STRIP & SPLIT CONTACT FORM MODULE
+           ========================================================================== */
+        .plan-proposition-strip {
+            background: linear-gradient(rgba(13, 23, 38, 0.85), rgba(13, 23, 38, 0.95)), url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1280&q=90') no-repeat center center/cover;
+            border-bottom: 1px solid var(--border);
+            padding: 85px 0;
+            text-align: center;
+        }
+
+        .plan-strip-inner {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .plan-cta-btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 16px 40px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 4px;
+            box-shadow: 0 6px 20px var(--primary-glow);
+            transition: var(--transition);
+        }
+
+        .plan-cta-btn:hover {
+            background-color: #e44d1c;
+            transform: translateY(-3px);
+        }
+
+        .split-contact-block {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            min-height: 600px;
+            border-bottom: 1px solid var(--border);
+            background-color: var(--bg-card);
+        }
+
+        .split-contact-visual-panel {
+            background: linear-gradient(rgba(6, 12, 22, 0.45), rgba(6, 12, 22, 0.85)), url('https://images.unsplash.com/photo-1704990920448-f6ee9db9b48f?auto=format&fit=crop&w=1000&q=90') no-repeat center center/cover;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 60px;
+        }
+
+        .visual-panel-caption {
+            z-index: 10;
+            max-width: 480px;
+        }
+
+        .split-contact-form-panel {
+            padding: 80px;
+            background-color: #0b1322;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-grid-mesh {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px 30px;
+        }
+
+        .form-field-wrapper {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-field-wrapper.span-full-row {
+            grid-column: span 2;
+        }
+
+        .form-field-wrapper label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .form-field-wrapper input,
+        .form-field-wrapper textarea {
+            width: 100%;
+            background-color: transparent;
+            border: none;
+            border-bottom: 2px solid var(--border);
+            padding: 12px 4px;
+            color: var(--text-main);
+            font-size: 1rem;
+            font-family: var(--font-stack);
+        }
+
+        .form-field-wrapper input:focus,
+        .form-field-wrapper textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .split-form-btn {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 16px 45px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .split-form-btn:hover {
+            background-color: #e44d1c;
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           8. MASTER MODAL ACCORDION SPECIFICATIONS VIEWPORT MASK
+           ========================================================================== */
+        .service-details-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(3, 7, 15, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 4000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .service-details-modal.is-open {
+            display: flex;
+        }
+
+        .modal-mainframe-window {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            width: 100%;
+            max-width: 900px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            max-height: 85vh;
+        }
+
+        .modal-close-trigger {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 1.6rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        .modal-close-trigger:hover {
+            color: var(--primary);
+        }
+
+        .modal-navigation-tabs {
+            display: flex;
+            background-color: var(--bg-deep);
+            border-bottom: 1px solid var(--border);
+            overflow-x: auto;
+        }
+
+        .modal-tab-trigger-link {
+            flex: 1;
+            min-width: 140px;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-tab-trigger-link.is-active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background-color: rgba(255, 87, 34, 0.02);
+        }
+
+        .modal-content-scroller {
+            padding: 50px;
+            overflow-y: auto;
+        }
+
+        .modal-tab-pane {
+            display: none;
+        }
+
+        .modal-tab-pane.is-active {
+            display: block;
+        }
+
+        .modal-tab-pane h4 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .modal-tab-pane p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .modal-tab-pane ul {
+            margin-left: 20px;
+            margin-top: 15px;
+            list-style-type: square;
+            color: var(--text-muted);
+        }
+
+        .modal-tab-pane ul li {
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 1024px) {
+            .matrix-component-card {
+                flex: 0 0 calc(50% - 15px);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .split-contact-block {
+                grid-template-columns: 1fr;
+            }
+
+            .split-contact-visual-panel {
+                display: none;
+            }
+
+            .process-flow-row {
+                flex-direction: column;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .slide-right-drawer-panel {
+                width: 100%;
+                right: -100%;
+            }
+
+            .hero-section h1 {
+                font-size: 2.8rem;
+            }
+
+            .services-header-wrapper {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .matrix-component-card {
+                flex: 0 0 100%;
+            }
+
+            .counter-node-item:not(:last-child)::after {
+                display: none;
+            }
+
+            .form-grid-mesh {
+                grid-template-columns: 1fr;
+            }
+
+            .form-field-wrapper.span-full-row {
+                grid-column: span 1;
+            }
+
+            .marquee-track-wrapper {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="drawer-dim-backdrop" id="drawerBackdrop"></div>
+
+    <div class="slide-right-drawer-panel" id="rightDrawerPanel">
+        <div class="drawer-close-btn" id="drawerCloseBtn">✕</div>
+        <nav class="drawer-nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="services.html">Our Services</a>
+    <a href="products.html">Our Products</a>
+    <a href="why-mkb.html">Why MKB <span>•</span></a>
+    <a href="faq.html">FAQ</a>
+    <a href="careers.html">Careers <span>•</span></a>
+    <!-- NEW LINK INSERTED HERE -->
+    <a href="team.html">Our Team <span>•</span></a> 
+    <a href="contact.html">Contact Us</a>
+</nav>
+    </div>
+
+    <header class="site-header">
+        <a href="index.html" class="logo">MKB <span>POWER</span></a>
+        <div class="nav-navbar-container">
+            <nav class="nav-navbar">
+                <a href="index.html" class="active-link">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="products.html">Our Products</a>
+                <a href="contact.html">Contact Us</a>
+            </nav>
+            <div class="hamburger-menu-trigger" id="drawerOpenBtn">
+                <div class="hamburger-icon-mesh"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-container-inner">
+                    <span class="ui-tag">EPC Structural Engineering</span>
+                    <h1>Turnkey Infrastructure Engineering Solutions</h1>
+                    <p class="hero-paragraph">Class-I technical procurement and grid construction infrastructure
+                        contractor specializing in large-scale electrical substations, overhead networks, and civil
+                        distribution plants.</p>
+                    <div class="marquee-track-wrapper">
+                        <div class="marquee-content-container">
+                            <h2>On Time Construction , Quality Construction ,</h2>
+                            <h2>On Time Construction , Quality Construction ,</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding container">
+            <div class="services-header-wrapper">
+                <div>
+                    <span class="ui-tag">Operational Operations</span>
+                    <h2 class="ui-title" style="margin-bottom: 0;">Construction Services Tailored to Build Your Success
+                    </h2>
+                </div>
+                <div class="slider-controls">
+                    <div class="slider-arrow-btn" id="slidePrev">&#8592;</div>
+                    <div class="slider-arrow-btn" id="slideNext">&#8594;</div>
+                </div>
+            </div>
+
+            <div class="slider-viewport">
+                <div class="slider-track" id="sliderTrack">
+                    <div class="matrix-component-card">
+                        <div class="card-photo-frame"><img
+                                src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=90"
+                                alt="Blueprint Design"></div>
+                        <div class="card-content-pane">
+                            <h3>01. Substation Plant Design</h3>
+                            <p>Detailed engineering, blueprint planning, and operational strategy for grid
+                                infrastructure developments.</p>
+                        </div>
+                        <div class="card-hover-popup-mask">
+                            <h3>Substation Yards</h3><button class="popup-action-btn"
+                                onclick="openGlobalModal('service_substation')">More Details</button>
+                        </div>
+                    </div>
+                    <div class="matrix-component-card">
+                        <div class="card-photo-frame"><img
+                                src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=600&q=90"
+                                alt="Crawler Cranes"></div>
+                        <div class="card-content-pane">
+                            <h3>02. Transmission Corridor Setup</h3>
+                            <p>Deploying heavy structural utility lines and lattice towers across deep topographic
+                                terrain boundaries smoothly.</p>
+                        </div>
+                        <div class="card-hover-popup-mask">
+                            <h3>Transmission Systems</h3><button class="popup-action-btn"
+                                onclick="openGlobalModal('service_transmission')">More Details</button>
+                        </div>
+                    </div>
+                    <div class="matrix-component-card">
+                        <div class="card-photo-frame"><img
+                                src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=90"
+                                alt="Industrial Foundry"></div>
+                        <div class="card-content-pane">
+                            <h3>03. Component Manufacturing</h3>
+                            <p>High-stress casting, mild steel galvanization, and pre-stressed pole engineering built
+                                inside native production plants.</p>
+                        </div>
+                        <div class="card-hover-popup-mask">
+                            <h3>Manufacturing Plant</h3><button class="popup-action-btn"
+                                onclick="openGlobalModal('service_manufacturing')">More Details</button>
+                        </div>
+                    </div>
+                    <div class="matrix-component-card">
+                        <div class="card-photo-frame"><img
+                                src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=90"
+                                alt="Commercial Skyscraper"></div>
+                        <div class="card-content-pane">
+                            <h3>04. Commercial Construction</h3>
+                            <p>Turnkey real-estate execution framing corporate offices, manufacturing spaces, and heavy
+                                logistics facilities.</p>
+                        </div>
+                        <div class="card-hover-popup-mask">
+                            <h3>Commercial Space</h3><button class="popup-action-btn"
+                                onclick="openGlobalModal('service_commercial')">More Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding projects-showcase-section">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 60px;">
+                    <span class="ui-tag">Portfolio Blueprint</span>
+                    <h2 class="ui-title">Explore Our Most Recent Projects</h2>
+                </div>
+
+                <div class="projects-grid">
+                    <div class="project-showcase-card">
+                        <div class="project-photo-wrapper">
+                            <div class="project-meta-badge">Completed // 2025</div>
+                            <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=600&q=90"
+                                alt="Substation Yard">
+                        </div>
+                        <div class="project-content-pane">
+                            <h3>132/33KV Grid Substation Extension</h3>
+                            <div class="project-spec-row"><span>Location: <strong>Patna Grid
+                                        Link</strong></span><span>Division: <strong>Substation</strong></span></div>
+                        </div>
+                        <div class="project-hover-overlay"><button class="popup-action-btn"
+                                onclick="openGlobalModal('project_substation_extension')">View Project</button></div>
+                    </div>
+                    <div class="project-showcase-card">
+                        <div class="project-photo-wrapper">
+                            <div class="project-meta-badge">Active // 2026</div>
+                            <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=600&q=90"
+                                alt="Lattice Towers">
+                        </div>
+                        <div class="project-content-pane">
+                            <h3>Overhead Transmission Corridor</h3>
+                            <div class="project-spec-row"><span>Location: <strong>Bihar Border
+                                        Sector</strong></span><span>Division: <strong>Transmission Line</strong></span>
+                            </div>
+                        </div>
+                        <div class="project-hover-overlay"><button class="popup-action-btn"
+                                onclick="openGlobalModal('project_transmission_corridor')">View Project</button></div>
+                    </div>
+                    <div class="project-showcase-card">
+                        <div class="project-photo-wrapper">
+                            <div class="project-meta-badge">Completed // 2026</div>
+                            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=90"
+                                alt="Concrete Base Foundation">
+                        </div>
+                        <div class="project-content-pane">
+                            <h3>Associated Civil Station Yard Works</h3>
+                            <div class="project-spec-row"><span>Location: <strong>Workshop
+                                        Hub</strong></span><span>Division: <strong>Civil Structure</strong></span></div>
+                        </div>
+                        <div class="project-hover-overlay"><button class="popup-action-btn"
+                                onclick="openGlobalModal('project_civil_yard_works')">View Project</button></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding process-timeline-section">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <span class="ui-tag">Execution Pipeline</span>
+                    <h2 class="ui-title">Our Strategic Delivery Process</h2>
+                </div>
+
+                <div class="process-flow-row">
+                    <div class="process-step-node">
+                        <div class="process-img-frame"><img
+                                src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=400&q=85"
+                                alt="Surveying">
+                            <div class="process-badge-overlay">01</div>
+                        </div>
+                        <div class="process-body-pane">
+                            <h3>Blueprint & Survey</h3>
+                            <p>Detailed geo-technical analysis, material tracking parameters, and comprehensive turnkey
+                                grid calculation layouts.</p>
+                        </div>
+                    </div>
+                    <div class="process-step-node">
+                        <div class="process-img-frame"><img
+                                src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=400&q=85"
+                                alt="Casting">
+                            <div class="process-badge-overlay">02</div>
+                        </div>
+                        <div class="process-body-pane">
+                            <h3>Precision Casting</h3>
+                            <p>Internal manufacturing of high-load pre-stressed poles and mild steel structures to
+                                remove asset distribution delays.</p>
+                        </div>
+                    </div>
+                    <div class="process-step-node">
+                        <div class="process-img-frame"><img
+                                src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=400&q=85"
+                                alt="Rigging">
+                            <div class="process-badge-overlay">03</div>
+                        </div>
+                        <div class="process-body-pane">
+                            <h3>Turnkey Rigging</h3>
+                            <p>Complete Class-I site deployment, transformer installation, tower erection, and system
+                                grid safety activation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding container">
+            <div class="blueprint-feature-grid">
+                <div class="blueprint-feature-card card-optimized">
+                    <div class="blueprint-icon-box">📐</div>
+                    <h3>Optimized Construction</h3>
+                    <p>Matching robust mathematical blueprint safety metrics with strict Class-I components to maximize
+                        grid deployment uptime parameters efficiently.</p>
+                </div>
+                <div class="blueprint-feature-card card-growth">
+                    <div class="blueprint-icon-box">👷</div>
+                    <h3>Building Economic Growth</h3>
+                    <p>Expanding structural distribution lines and heavy power substations to energize regional
+                        enterprise operations cleanly.</p>
+                </div>
+                <div class="blueprint-feature-card card-contracting">
+                    <div class="blueprint-icon-box">🏗️</div>
+                    <h3>Full-Service Contracting</h3>
+                    <p>Independent operational ownership running seamlessly through technical design estimation, casting
+                        procurement, and active field installation fields.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="metrics-counter-banner">
+            <div class="container counter-layout-matrix" id="counterObserverZone">
+                <div class="counter-node-item">
+                    <div class="counter-number-value" data-target="126" data-suffix="+">0</div>
+                    <p>Happy Customers</p>
+                </div>
+                <div class="counter-node-item">
+                    <div class="counter-number-value" data-target="32" data-suffix="+">0</div>
+                    <p>On-Going Projects</p>
+                </div>
+                <div class="counter-node-item">
+                    <div class="counter-number-value" data-target="50" data-suffix="k">0</div>
+                    <p>Happy Customers</p>
+                </div>
+                <div class="counter-node-item">
+                    <div class="counter-number-value" data-target="50" data-suffix="+">0</div>
+                    <p>Awards Achievement</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="plan-proposition-strip">
+            <div class="container plan-strip-inner">
+                <h2>Find the Right Plan for Your Project</h2>
+                <p>Connect with our central estimation engineers in Patna to map out custom budgeting models, material
+                    timelines, and certified structural layouts tailored explicitly for your utility network scope.</p>
+                <a href="#contact-anchor" class="plan-cta-btn">Request Engineering Consultation</a>
+            </div>
+        </section>
+
+        <section class="split-contact-block" id="contact-anchor">
+            <div class="split-contact-visual-panel">
+                <div class="visual-panel-caption">
+                    <h4>National Power Transmission Grid</h4>
+                    <p>Executing grid engineering compliance across Bihar regions to build power corridors that anchor
+                        industrial reliability.</p>
+                </div>
+            </div>
+            <div class="split-contact-form-panel">
+                <h3>Use Our Contact Form<br>to Get in Touch</h3>
+                <form action="#" onsubmit="event.preventDefault(); alert('Transmission logged successfully.');"
+                    class="form-grid-mesh">
+                    <div class="form-field-wrapper"><label>First Name*</label><input type="text" required></div>
+                    <div class="form-field-wrapper"><label>Last Name</label><input type="text"></div>
+                    <div class="form-field-wrapper"><label>Phone*</label><input type="tel" required></div>
+                    <div class="form-field-wrapper"><label>Email Address*</label><input type="email" required></div>
+                    <div class="form-field-wrapper span-full-row"><label>Subject</label><input type="text"></div>
+                    <div class="form-field-wrapper span-full-row"><label>Write your message...</label><textarea rows="4"
+                            required></textarea></div>
+                    <div class="form-submit-row"><button type="submit" class="split-form-btn">Transmit Logs</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <div class="service-details-modal" id="globalMasterModal">
+        <div class="modal-mainframe-window" onclick="event.stopPropagation()">
+            <span class="modal-close-trigger" onclick="closeGlobalModal()">✕</span>
+            <div class="modal-navigation-tabs" id="modalTabHeadersRow"></div>
+            <div class="modal-content-scroller" id="modalContentsContainer"></div>
+        </div>
+    </div>
+
+    <footer class="baseline-copyright-bar">
+        <div class="container">
+            <p>&copy; 2026 MKB Power Construction Pvt. Ltd. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- 1. Drawer Sidebar Menus Controls ---
+        const openBtn = document.getElementById('drawerOpenBtn');
+        const closeBtn = document.getElementById('drawerCloseBtn');
+        const panel = document.getElementById('rightDrawerPanel');
+        const backdrop = document.getElementById('drawerBackdrop');
+
+        openBtn.addEventListener('click', (e) => { e.stopPropagation(); panel.classList.add('is-visible'); backdrop.classList.add('is-visible'); });
+        document.addEventListener('click', (e) => { if (!panel.contains(e.target)) { panel.classList.remove('is-visible'); backdrop.classList.remove('is-visible'); } });
+
+        // --- 2. Carousel Sliders Logic Engine (FIXED MATHEMATICAL TRACK CALCULATIONS) ---
+        const track = document.getElementById('sliderTrack');
+        const nextBtn = document.getElementById('slideNext');
+        const prevBtn = document.getElementById('slidePrev');
+        let currentIdx = 0;
+
+        function scrollCarousel() {
+            const cardsList = document.querySelectorAll('.matrix-component-card');
+            if (cardsList.length === 0) return;
+            const cardStyle = window.getComputedStyle(cardsList[0]);
+            const gapOffset = parseInt(cardStyle.marginRight || 30, 10);
+            const stepWidth = cardsList[0].offsetWidth + gapOffset;
+            track.style.transform = `translateX(-${currentIdx * stepWidth}px)`;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            const total = document.querySelectorAll('.matrix-component-card').length;
+            let limit = window.innerWidth <= 768 ? 1 : (window.innerWidth <= 1024 ? 2 : 3);
+            if (currentIdx < total - limit) { currentIdx++; scrollCarousel(); }
+        });
+        prevBtn.addEventListener('click', () => { if (currentIdx > 0) { currentIdx--; scrollCarousel(); } });
+        window.addEventListener('resize', () => { currentIdx = 0; track.style.transform = 'translateX(0px)'; });
+
+        // --- 3. Unified Tabbed Data Mapping Objects Module Register ---
+        const globalDatasetDb = {
+            service_substation: {
+                tabs: ["Services Details", "Why Choose Us?", "Our Working Process"],
+                panes: [
+                    "<h4>Substation Plant Engineering</h4><p>We manage Class-I execution parameters designing robust electrical yards and power transformer bays from blueprinting up to final line tracking logs cleanly.</p>",
+                    "<h4>Turnkey Stability Parameters</h4><p>Zero downstream hardware reliance boundaries due to internal components concrete pole manufacturing foundries managed straight from Patna infrastructure yards.</p>",
+                    "<h4>Execution Milestones Flow</h4><p>Thorough load testing, topography audits, structural foundations layout casting, and final grid loop synchronization checkouts.</p>"
+                ]
+            },
+            service_transmission: {
+                tabs: ["Services Details", "Why Choose Us?", "Our Working Process"],
+                panes: [
+                    "<h4>Transmission Corridor Rigging</h4><p>Rigging high-capacity overhead cable networks and lattice tower utility corridors traversing severe topographical cross-terrain terrain boundaries safely.</p>",
+                    "<h4>Advanced Corridor Protections</h4><p>Certified insulator engineering shielding circuits against intense atmospheric lightning spikes and surge stresses seamlessly.</p>",
+                    "<h4>Stringing Sequences Framework</h4><p>Topography survey, heavy tower foundation anchoring blocks casting, structural utility rigging, and conductor cable pulling configurations.</p>"
+                ]
+            },
+            service_manufacturing: {
+                tabs: ["Services Details", "Why Choose Us?", "Our Working Process"],
+                panes: [
+                    "<h4>Component Casting Operations</h4><p>Mass production pipelines casting high-stress pre-stressed concrete (PSC) poles, structural channel beams, and customized utility utility brackets internally.</p>",
+                    "<h4>ISO Material Testing Integrity</h4><p>Every structural asset undergoes testing calculations ensuring structural strength metrics preceding deployment parameters fields.</p>",
+                    "<h4>Foundry Supply Routing</h4><p>Raw casting mold calculations, precision mild steel galvanization procedures, quality audits, and immediate transit deployments.</p>"
+                ]
+            },
+            service_commercial: {
+                tabs: ["Services Details", "Why Choose Us?", "Our Working Process"],
+                panes: [
+                    "<h4>Commercial Construction Contracting</h4><p>Full-scale engineering blueprints framing industrial factory structures, centralized corporate headquarters, and high-capacity freight warehouses natively.</p>",
+                    "<h4>Comprehensive Structural Oversight</h4><p>Managing execution tracks from geo-technical soil evaluation profiles up to certified interior spatial clearance completions perfectly.</p>",
+                    "<h4>Turnkey Project Phase Line</h4><p>Conceptual schematic validation drafting, layout excavation, structural framing, wall system casting, and automated electrical integration fields.</p>"
+                ]
+            },
+            project_substation_extension: {
+                tabs: ["Project Information", "Project Overview", "Design & Architecture", "Construction Process", "Challenges & Solutions", "Outcome"],
+                panes: [
+                    "<h4>Project Parameters Node</h4><ul><li>Asset: 132/33KV Switchyard</li><li>Client: Power Grid Division</li></ul>",
+                    "<h4>Operational Portfolio Scope</h4><p>Full turnkey expansion involving the construction of new bay extensions, installation of 50MVA power transformers, and automated control switchyards.</p>",
+                    "<h4>Control Framework Schematics</h4><p>Modernized modular architecture mapping high-speed protective circuit breakers inside automated terminal rooms safely.</p>",
+                    "<h4>Field Rigging Timeline</h4><p>Topographical excavation tracking, heavy structural steel casting foundations layout, hardware rigging, and line loop synchronization.</p>",
+                    "<h4>Terrain Constraints Isolation</h4><p>Severe marsh soil moisture saturation bounds countered by shifting parameter models to reinforced deep underreamed piles patterns safely.</p>",
+                    "<h4>Operational Status Metrics</h4><p>Completed 6 weeks ahead of schedule parameters, scaling load distribution capacities by 40% cleanly.</p>"
+                ]
+            },
+            project_transmission_corridor: {
+                tabs: ["Project Information", "Project Overview", "Design & Architecture", "Construction Process", "Challenges & Solutions", "Outcome"],
+                panes: [
+                    "<h4>Project Parameters Node</h4><ul><li>Asset: 45km Overhead Route</li><li>Voltage: High Capacity Corridor</li></ul>",
+                    "<h4>Operational Portfolio Scope</h4><p>Erection and stringing of high-capacity transmission towers over a severe 45km cross-terrain valley corridor to scale industrial grid loads.</p>",
+                    "<h4>Lattice Utility Engineering</h4><p>Wind-load resistance calculations optimized for high-stress environmental boundaries matching international tower rigging codes.</p>",
+                    "<h4>Field Rigging Timeline</h4><p>Route surveying tracking, anchor base foundation casting blocks setup, heavy metal framework erection, and line wire pulling configurations.</p>",
+                    "<h4>Terrain Constraints Isolation</h4><p>High elevation valley gaps traversed by fabricating specialized high-tensile alloy tracking cables preventing long-term cable sag parameters.</p>",
+                    "<h4>Operational Status Metrics</h4><p>Fully energized corridor delivering uncompromised power routing parameters cleanly across border enterprise boundaries.</p>"
+                ]
+            },
+            project_civil_yard_works: {
+                tabs: ["Project Information", "Project Overview", "Design & Architecture", "Construction Process", "Challenges & Solutions", "Outcome"],
+                panes: [
+                    "<h4>Project Parameters Node</h4><ul><li>Asset: Station Terminal Base</li><li>Metrics: Heavy Civil Casting</li></ul>",
+                    "<h4>Operational Portfolio Scope</h4><p>Reinforced foundation casting and site civil modifications for terminal yard infrastructure, heavy machinery maintenance rooms, and access tracks.</p>",
+                    "<h4>Concrete Density Blueprints</h4><p>High-density structural concrete formulas mapped out to block seismic frequencies and mechanical operation vibration waves cleanly.</p>",
+                    "<h4>Field Rigging Timeline</h4><p>Mass site grading tracks, subterranean layout conduit routing, heavy matrix steel mesh positioning, and monolithic concrete pouring.</p>",
+                    "<h4>Terrain Constraints Isolation</h4><p>Disruptive seasonal rain runoffs managed successfully by introducing automated drainage bypass collection trenches around active setup spots.</p>",
+                    "<h4>Operational Status Metrics</h4><p>Structural validation audits logged zero alignment shift, providing structural platforms ready to hold massive generator sets safely.</p>"
+                ]
+            }
+        };
+
+        const modalShell = document.getElementById('globalMasterModal');
+        const headersRow = document.getElementById('modalTabHeadersRow');
+        const contentsBox = document.getElementById('modalContentsContainer');
+
+        function openGlobalModal(itemKey) {
+            const currentItemData = globalDatasetDb[itemKey]; if (!currentItemData) return;
+            headersRow.innerHTML = ''; contentsBox.innerHTML = '';
+
+            currentItemData.tabs.forEach((tabTitle, idx) => {
+                headersRow.innerHTML += `<div class="modal-tab-trigger-link ${idx === 0 ? 'is-active' : ''}" onclick="toggleModalTabs(this, ${idx})">${tabTitle}</div>`;
+                contentsBox.innerHTML += `<div class="modal-tab-pane ${idx === 0 ? 'is-active' : ''}" id="modalPaneNode_${idx}">${currentItemData.panes[idx]}</div>`;
+            });
+            modalShell.style.display = 'flex';
+        }
+        function closeGlobalModal() { modalShell.style.display = 'none'; }
+        function toggleModalTabs(clickedTab, elementIndex) {
+            document.querySelectorAll('.modal-tab-trigger-link').forEach(t => t.classList.remove('is-active'));
+            document.querySelectorAll('.modal-tab-pane').forEach(p => p.classList.remove('is-active'));
+            clickedTab.classList.add('is-active');
+            document.getElementById(`modalPaneNode_${elementIndex}`).classList.add('is-active');
+        }
+        modalShell.addEventListener('click', closeGlobalModal);
+
+        // --- 4. Fixed Viewport Counter Engine Logic ---
+        function initiateCountersAnimation() {
+            document.querySelectorAll('.counter-number-value').forEach(node => {
+                const limitTarget = parseInt(node.getAttribute('data-target'), 10);
+                const stringSuffix = node.getAttribute('data-suffix') || '';
+                let currentVal = 0;
+                const progressSpeed = Math.ceil(limitTarget / 60);
+
+                const cycle = setInterval(() => {
+                    currentVal += progressSpeed;
+                    if (currentVal >= limitTarget) { node.innerText = limitTarget + stringSuffix; clearInterval(cycle); }
+                    else { node.innerText = currentVal + stringSuffix; }
+                }, 30);
+            });
+        }
+
+        const observerTargetZone = document.getElementById('counterObserverZone');
+        if (observerTargetZone) {
+            const gridObserver = new IntersectionObserver((entries, selfObserver) => {
+                if (entries[0].isIntersecting) { initiateCountersAnimation(); selfObserver.disconnect(); }
+            }, { threshold: 0.2 });
+            gridObserver.observe(observerTargetZone);
+        }
+    </script>
+</body>
+
+</html>

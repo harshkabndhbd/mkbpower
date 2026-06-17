@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | MKB Power Construction Pvt. Ltd.</title>
+    <style>
+        /* ==========================================================================
+           1. MASTER CORE CONFIGURATION & STYLING ARCHITECTURE
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        :root {
+            --primary: #ff5722;
+            --primary-glow: rgba(255, 87, 34, 0.4);
+            --bg-dark: #060c16;
+            --bg-deep: #03070f;
+            --bg-card: #0d1726;
+            --border: rgba(255, 255, 255, 0.07);
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        html,
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-stack);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .section-padding {
+            padding: 120px 0;
+        }
+
+        .ui-tag {
+            display: inline-block;
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .ui-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 25px;
+        }
+
+        /* ==========================================================================
+           2. NAVIGATION DECK
+           ========================================================================== */
+        .site-header {
+            background-color: rgba(6, 12, 22, 0.95);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(16px);
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px;
+            padding-left: 40px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-family: monospace;
+            flex-shrink: 0;
+        }
+
+        .logo span {
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .nav-navbar-container {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-grow: 1;
+            height: 100%;
+        }
+
+        .nav-navbar {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            margin-right: 45px;
+        }
+
+        @media (max-width: 1024px) {
+            .nav-navbar {
+                display: none;
+            }
+        }
+
+        .nav-navbar a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.25s ease;
+        }
+
+        .nav-navbar a:hover,
+        .nav-navbar a.active-link {
+            color: var(--primary);
+        }
+
+        .hamburger-menu-trigger {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 90px;
+            height: 90px;
+            background-color: transparent;
+            border-left: 1px solid var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .hamburger-icon-mesh {
+            width: 24px;
+            height: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .hamburger-icon-mesh span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .slide-right-drawer-panel {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 420px;
+            height: 100vh;
+            background-color: var(--bg-card);
+            border-left: 1px solid var(--border);
+            z-index: 3000;
+            padding: 60px 50px;
+            box-shadow: -20px 0 60px rgba(0, 0, 0, 0.7);
+            transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .slide-right-drawer-panel.is-visible {
+            right: 0;
+        }
+
+        .drawer-close-btn {
+            align-self: flex-end;
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            margin-bottom: 50px;
+            line-height: 1;
+        }
+
+        .drawer-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-bottom: 50px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 40px;
+        }
+
+        .drawer-nav-links a {
+            color: var(--text-main);
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .drawer-nav-links a:hover {
+            color: var(--primary);
+            padding-left: 10px;
+        }
+
+        .drawer-dim-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(3, 6, 17, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 2900;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .drawer-dim-backdrop.is-visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* ==========================================================================
+           3. HERO HEADER
+           ========================================================================== */
+        .hero-section {
+            position: relative;
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(rgba(3, 6, 17, 0.8), rgba(3, 6, 17, 0.95)),
+                url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1920&q=95') no-repeat center center/cover;
+        }
+
+        .hero-container-inner {
+            position: relative;
+            z-index: 10;
+            max-width: 960px;
+        }
+
+        .hero-section h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .hero-paragraph {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            max-width: 820px;
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           4. SERVICES HOVER CARD MATRIX
+           ========================================================================== */
+        .grid-matrix-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 40px;
+        }
+
+        .matrix-component-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            transition: var(--transition);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-photo-frame {
+            width: 100%;
+            height: 260px;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-content-pane {
+            padding: 40px;
+        }
+
+        .matrix-component-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .matrix-component-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Pop-up Mask Engine on Hover */
+        .card-hover-popup-mask {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(6, 12, 22, 0.94);
+            backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 20;
+            text-align: center;
+        }
+
+        .matrix-component-card:hover .card-hover-popup-mask {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .popup-action-btn {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 14px 30px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px var(--primary-glow);
+            transition: var(--transition);
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .popup-action-btn:hover {
+            background-color: #e44d1c;
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           5. INTERACTIVE MULTI-TAB MODAL SYSTEM
+           ========================================================================== */
+        .service-details-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(3, 7, 15, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 4000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .service-details-modal.is-open {
+            display: flex;
+        }
+
+        .modal-mainframe-window {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            width: 100%;
+            max-width: 900px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            max-height: 85vh;
+        }
+
+        .modal-close-trigger {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            font-size: 1.6rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        .modal-close-trigger:hover {
+            color: var(--primary);
+        }
+
+        .modal-navigation-tabs {
+            display: flex;
+            background-color: var(--bg-deep);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-tab-trigger-link {
+            flex: 1;
+            padding: 22px;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .modal-tab-trigger-link.is-active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background-color: rgba(255, 87, 34, 0.02);
+        }
+
+        .modal-content-scroller {
+            padding: 50px;
+            overflow-y: auto;
+        }
+
+        .modal-tab-pane {
+            display: none;
+        }
+
+        .modal-tab-pane.is-active {
+            display: block;
+        }
+
+        .modal-tab-pane h4 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .modal-tab-pane p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .modal-tab-pane ul {
+            margin-left: 20px;
+            margin-top: 15px;
+            list-style-type: square;
+            color: var(--text-muted);
+        }
+
+        .modal-tab-pane ul li {
+            margin-bottom: 10px;
+        }
+
+        /* ==========================================================================
+           6. TESTIMONIALS SLIDING CAROUSEL
+           ========================================================================== */
+        .testimonials-carousel-section {
+            background-color: var(--bg-deep);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .reviews-header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+
+        .reviews-controls {
+            display: flex;
+            gap: 15px;
+        }
+
+        .reviews-arrow-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            user-select: none;
+        }
+
+        .reviews-arrow-btn:hover {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .reviews-slider-viewport {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .reviews-slider-track {
+            display: flex;
+            gap: 30px;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
+        }
+
+        .review-card-frame {
+            flex: 0 0 calc(50% - 15px);
+            background-color: #0b1424;
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .review-user-meta {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .review-user-meta img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+        }
+
+        .review-user-meta h5 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .review-user-meta p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .review-star-row {
+            color: #ffca28;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .review-quote-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+
+        .journey-action-ribbon {
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 70px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .journey-flex-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .journey-flex-container h2 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            line-height: 1.15;
+        }
+
+        .journey-white-cta-btn {
+            display: inline-block;
+            background-color: #ffffff;
+            color: var(--bg-dark);
+            padding: 18px 45px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .journey-white-cta-btn:hover {
+            background-color: #f8f9fa;
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           7. RESTORED CONTACT STPRIPS & MEGA FOOTERS
+           ========================================================================== */
+        .global-contact-ribbon {
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 40px 0;
+        }
+
+        .ribbon-container-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .ribbon-data-node {
+            flex: 1;
+            min-width: 280px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .ribbon-circle-icon {
+            background-color: rgba(255, 255, 255, 0.16);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .ribbon-data-node a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .mega-footer-section {
+            background-color: var(--bg-deep);
+            border-top: 1px solid var(--border);
+            padding: 100px 0;
+        }
+
+        .footer-system-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 60px;
+        }
+
+        .footer-data-col h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 35px;
+            color: var(--text-main);
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        .footer-data-col h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 30px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .footer-data-col p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .footer-data-col ul {
+            list-style: none;
+        }
+
+        .footer-data-col ul li {
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-data-col ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .footer-arrow {
+            color: var(--primary);
+            margin-right: 12px;
+            font-weight: bold;
+        }
+
+        .baseline-copyright-bar {
+            background-color: #02040a;
+            padding: 35px 0;
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        @media (max-width: 992px) {
+            .grid-matrix-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .review-card-frame {
+                flex: 0 0 100%;
+            }
+
+            .reviews-header-flex,
+            .journey-flex-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="drawer-dim-backdrop" id="drawerBackdrop"></div>
+
+    <div class="slide-right-drawer-panel" id="rightDrawerPanel">
+        <div class="drawer-close-btn" id="drawerCloseBtn">✕</div>
+        <nav class="drawer-nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="services.html">Our Services</a>
+    <a href="products.html">Our Products</a>
+    <a href="why-mkb.html">Why MKB <span>•</span></a>
+    <a href="faq.html">FAQ</a>
+    <a href="careers.html">Careers <span>•</span></a>
+    <!-- NEW LINK INSERTED HERE -->
+    <a href="team.html">Our Team <span>•</span></a> 
+    <a href="contact.html">Contact Us</a>
+</nav>
+    </div>
+
+    <header class="site-header">
+        <div class="header-flex container">
+            <a href="index.html" class="logo">MKB <span>POWER</span></a>
+            <div class="nav-navbar-container">
+                <nav class="nav-navbar">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="services.html" class="active-link">Services</a>
+                    <a href="products.html">Our Products</a>
+                    <a href="contact.html">Contact Us</a>
+                </nav>
+                <div class="hamburger-menu-trigger" id="drawerOpenBtn">
+                    <div class="hamburger-icon-mesh"><span></span><span></span><span></span></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-container-inner">
+                    <span class="ui-tag">Capabilities</span>
+                    <h1>Our Engineering Services</h1>
+                    <p class="hero-paragraph">High-capacity turnkey operations, hardware configurations, and
+                        infrastructure grids executed cleanly by specialized field crews.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Structural Matrix -->
+        <section class="section-padding container">
+            <div class="grid-matrix-layout">
+                <!-- Card 1 -->
+                <div class="matrix-component-card">
+                    <div class="card-photo-frame">
+                        <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=600&q=95"
+                            alt="EPC Substation">
+                    </div>
+                    <div class="card-content-pane">
+                        <h3>EPC for Grid Substations</h3>
+                        <p>We build highly robust electrical distribution yards, high-voltage substations, and automated
+                            transformer layout frames natively.</p>
+                    </div>
+                    <div class="card-hover-popup-mask">
+                        <h3>Substation Yards</h3>
+                        <button class="popup-action-btn" onclick="openDetailsModal('substation')">More Details</button>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="matrix-component-card">
+                    <div class="card-photo-frame">
+                        <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=600&q=95"
+                            alt="Transmission Line Cables">
+                    </div>
+                    <div class="card-content-pane">
+                        <h3>Transmission Line System</h3>
+                        <p>Execution of long overhead cables, tower structures rigging, and underground high-voltage
+                            lines through severe topographic areas.</p>
+                    </div>
+                    <div class="card-hover-popup-mask">
+                        <h3>Transmission Corridors</h3>
+                        <button class="popup-action-btn" onclick="openDetailsModal('transmission')">More
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="matrix-component-card">
+                    <div class="card-photo-frame">
+                        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=95"
+                            alt="Civil Engineering Construction">
+                    </div>
+                    <div class="card-content-pane">
+                        <h3>Associated Civil Foundations</h3>
+                        <p>Constructing high-strength structural platforms, concrete utility blocks, factory extensions,
+                            and railway yard layouts cleanly.</p>
+                    </div>
+                    <div class="card-hover-popup-mask">
+                        <h3>Civil Foundations</h3>
+                        <button class="popup-action-btn" onclick="openDetailsModal('civil')">More Details</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section with Working Slider (image_94c325 and Screenshot 2026-06-17 124740) -->
+        <section class="section-padding testimonials-carousel-section">
+            <div class="container">
+                <div class="reviews-header-flex">
+                    <div>
+                        <span class="ui-tag">Client Reviews</span>
+                        <h2 class="ui-title" style="margin-bottom:0;">Evaluations From the Field</h2>
+                    </div>
+                    <div class="reviews-controls">
+                        <div class="reviews-arrow-btn" id="reviewPrev">&#8592;</div>
+                        <div class="reviews-arrow-btn" id="reviewNext">&#8594;</div>
+                    </div>
+                </div>
+
+                <div class="reviews-slider-viewport">
+                    <div class="reviews-slider-track" id="reviewsTrack">
+                        <!-- Card 1 -->
+                        <div class="review-card-frame">
+                            <div class="review-user-meta">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80"
+                                    alt="Sarah Johnson Profile">
+                                <div>
+                                    <h5>Sarah Johnson</h5>
+                                    <p>Los Angeles, CA</p>
+                                </div>
+                            </div>
+                            <div class="review-star-row">★★★★★</div>
+                            <p class="review-quote-text">"We were incredibly impressed with work on our project. They
+                                were professional, efficient, and delivered a high-quality product on time and within
+                                budget. We would definitely recommend them to others."</p>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="review-card-frame">
+                            <div class="review-user-meta">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80"
+                                    alt="Mandeep Kumar Profile">
+                                <div>
+                                    <h5>Mandeep Kumar</h5>
+                                    <p>Local Guide • 38 reviews • 38 photos</p>
+                                </div>
+                            </div>
+                            <div class="review-star-row">★★★★★</div>
+                            <p class="review-quote-text">"Very good company for all transmission's electrical and civil
+                                works also."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Start Journey Conversion Action Strip -->
+        <section class="journey-action-ribbon">
+            <div class="container journey-flex-container">
+                <h2>Start Your Construction Journey with Us Today!</h2>
+                <a href="contact.html" class="journey-white-cta-btn">Contact Us</a>
+            </div>
+        </section>
+
+        <!-- RESTORED GLOBAL CONTACT MATRIX STRIPS -->
+        <section class="global-contact-ribbon">
+            <div class="container ribbon-container-flex">
+                <div class="ribbon-data-node">
+                    <div class="ribbon-circle-icon">✉</div><a href="mailto:info@mkbpower.in">info@mkbpower.in</a>
+                </div>
+                <div class="ribbon-data-node">
+                    <div class="ribbon-circle-icon">📞</div><a href="tel:06122365515">0612 - 2365515</a>
+                </div>
+                <div class="ribbon-data-node">
+                    <div class="ribbon-circle-icon">🏠</div><span>Kankarbagh, Patna</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESTORED MEGA FOOTER INFRASTRUCTURE -->
+        <section class="mega-footer-section">
+            <div class="container footer-system-grid">
+                <div class="footer-data-col">
+                    <h4>Office Address</h4>
+                    <p style="color: var(--text-main); font-weight: 600;">U-454, P.C. COLONY, KANKARBAGH, PATNA-800020,
+                        BIHAR (INDIA).</p>
+                </div>
+                <div class="footer-data-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><span class="footer-arrow">&gt;</span><a href="services.html">EPC for Grid Substation</a>
+                        </li>
+                        <li><span class="footer-arrow">&gt;</span><a href="services.html">Transmission Line</a></li>
+                    </ul>
+                </div>
+                <div class="footer-data-col">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><span class="footer-arrow">&gt;</span><a href="products.html">PSC Poles</a></li>
+                    </ul>
+                </div>
+                <div class="footer-data-col">
+                    <h4>Get In Touch</h4>
+                    <ul>
+                        <li style="color: var(--text-muted);"><span class="footer-arrow">📞</span>0612 - 2365515</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Master Interactive Modal Popups Engine -->
+    <div class="service-details-modal" id="detailsModal">
+        <div class="modal-mainframe-window" onclick="event.stopPropagation()">
+            <span class="modal-close-trigger" id="modalClose">✕</span>
+            <div class="modal-navigation-tabs">
+                <div class="modal-tab-trigger-link is-active" data-pane="details-pane">Services Details</div>
+                <div class="modal-tab-trigger-link" data-pane="why-pane">Why Choose Us?</div>
+                <div class="modal-tab-trigger-link" data-pane="process-pane">Our Working Process</div>
+            </div>
+
+            <div class="modal-content-scroller">
+                <div class="modal-tab-pane is-active" id="details-pane">
+                    <h4 id="modal-service-title">Substation Plant Design</h4>
+                    <p id="modal-service-desc">Detailed descriptions populate live based on selection parameters.</p>
+                </div>
+                <div class="modal-tab-pane" id="why-pane">
+                    <h4>Why Choose MKB Power?</h4>
+                    <p>We hold verified Class-I execution permissions allowing us to operate independently across major
+                        state parameters safely.</p>
+                    <ul>
+                        <li>Certified Technical Integrity Compliance.</li>
+                        <li>Zero component deployment lags due to internal PSC pole fabrication plants.</li>
+                    </ul>
+                </div>
+                <div class="modal-tab-pane" id="process-pane">
+                    <h4>Our Structured Working Process</h4>
+                    <p>Our turnaround workflows ensure grid alignment safety under heavy peak utility demands.</p>
+                    <ul>
+                        <li>Stage 01: Thorough topographical testing and structural load calculations.</li>
+                        <li>Stage 02: Structural execution foundations layout casting, and final grid loop
+                            synchronization.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="baseline-copyright-bar">
+        <div class="container">
+            <p>&copy; 2026 MKB Power Construction Pvt. Ltd. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Drawer Menu Actions
+        const openDrawerBtn = document.getElementById('drawerOpenBtn');
+        const closeDrawerBtn = document.getElementById('drawerCloseBtn');
+        const drawerPanel = document.getElementById('rightDrawerPanel');
+        const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+        openDrawerBtn.addEventListener('click', (e) => { e.stopPropagation(); drawerPanel.classList.add('is-visible'); drawerBackdrop.classList.add('is-visible'); });
+        closeDrawerBtn.addEventListener('click', () => { drawerPanel.classList.remove('is-visible'); drawerBackdrop.classList.remove('is-visible'); });
+        drawerBackdrop.addEventListener('click', () => { drawerPanel.classList.remove('is-visible'); drawerBackdrop.classList.remove('is-visible'); });
+
+        // Modal Content Injections Data Node
+        const modalContentDb = {
+            substation: { title: "EPC for Grid Substations Expansion", desc: "MKB Power engineering teams independently execute the planning, rigging, and system activation configurations for heavy voltage transformation stations." },
+            transmission: { title: "Overhead Transmission Corridors Rigging", desc: "Our utility line setup fields specialize in routing high-capacity electricity lines across deep topographical terrain bounds safely." },
+            civil: { title: "Associated Civil Infrastructure Base Casting", desc: "We build high-load reinforced concrete slabs, utility machine rooms, transmission control vaults, and specialized support channels." }
+        };
+
+        const modal = document.getElementById('detailsModal');
+        function openDetailsModal(key) {
+            const data = modalContentDb[key];
+            document.getElementById('modal-service-title').innerText = data.title;
+            document.getElementById('modal-service-desc').innerText = data.desc;
+
+            document.querySelectorAll('.modal-tab-trigger-link').forEach(link => link.classList.remove('is-active'));
+            document.querySelectorAll('.modal-tab-pane').forEach(pane => pane.classList.remove('is-active'));
+            document.querySelector('.modal-tab-trigger-link').classList.add('is-active');
+            document.getElementById('details-pane').classList.add('is-active');
+
+            modal.classList.add('is-open');
+        }
+        document.getElementById('modalClose').addEventListener('click', () => modal.classList.remove('is-open'));
+        modal.addEventListener('click', () => modal.classList.remove('is-open'));
+
+        // Tab Switching Engine
+        document.querySelectorAll('.modal-tab-trigger-link').forEach(tab => {
+            tab.addEventListener('click', function (e) {
+                e.stopPropagation();
+                document.querySelectorAll('.modal-tab-trigger-link').forEach(link => link.classList.remove('is-active'));
+                document.querySelectorAll('.modal-tab-pane').forEach(pane => pane.classList.remove('is-active'));
+                this.classList.add('is-active');
+                document.getElementById(this.getAttribute('data-pane')).classList.add('is-active');
+            });
+        });
+
+        // Reviews Carousel Slider Calculation Engine
+        const reviewsTrack = document.getElementById('reviewsTrack');
+        const reviewNext = document.getElementById('reviewNext');
+        const reviewPrev = document.getElementById('reviewPrev');
+        let currentReviewIdx = 0;
+
+        function updateReviewsPosition() {
+            const reviewCards = document.querySelectorAll('.review-card-frame');
+            if (reviewCards.length === 0) return;
+            let step = reviewCards[0].offsetWidth + 30;
+            reviewsTrack.style.transform = `translateX(-${currentReviewIdx * step}px)`;
+        }
+
+        reviewNext.addEventListener('click', () => {
+            const totalReviews = document.querySelectorAll('.review-card-frame').length;
+            let visibleLimit = window.innerWidth <= 992 ? 1 : 2;
+            if (currentReviewIdx < totalReviews - visibleLimit) {
+                currentReviewIdx++;
+                updateReviewsPosition();
+            }
+        });
+        reviewPrev.addEventListener('click', () => { if (currentReviewIdx > 0) { currentReviewIdx--; updateReviewsPosition(); } });
+        window.addEventListener('resize', () => { currentReviewIdx = 0; reviewsTrack.style.transform = 'translateX(0px)'; });
+    </script>
+</body>
+
+</html>

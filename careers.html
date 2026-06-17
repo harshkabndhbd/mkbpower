@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers | MKB Power Construction Pvt. Ltd.</title>
+    <style>
+        /* ==========================================================================
+           1. MASTER CORE CONFIGURATION & STYLING ARCHITECTURE
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        :root {
+            --primary: #ff5722;
+            --accent-yellow: #ffca28;
+            --bg-dark: #060c16;
+            --bg-deep: #03070f;
+            --bg-card: #0d1726;
+            --border: rgba(255, 255, 255, 0.07);
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        html,
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-stack);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .section-padding {
+            padding: 120px 0;
+        }
+
+        .ui-tag {
+            display: inline-block;
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        /* ==========================================================================
+           2. NAVIGATION DECK (GLITCH-FREE PROJECTION)
+           ========================================================================== */
+        .site-header {
+            background-color: rgba(6, 12, 22, 0.95);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(16px);
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px;
+            padding-left: 40px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-family: monospace;
+            flex-shrink: 0;
+        }
+
+        .logo span {
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .nav-navbar-container {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-grow: 1;
+            height: 100%;
+        }
+
+        .nav-navbar {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            margin-right: 45px;
+        }
+
+        @media (max-width: 1024px) {
+            .nav-navbar {
+                display: none;
+            }
+        }
+
+        .nav-navbar a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.25s ease;
+        }
+
+        .nav-navbar a:hover,
+        .nav-navbar a.active-link {
+            color: var(--primary);
+        }
+
+        .hamburger-menu-trigger {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 90px;
+            height: 90px;
+            background-color: transparent;
+            border-left: 1px solid var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .hamburger-icon-mesh {
+            width: 24px;
+            height: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .hamburger-icon-mesh span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .slide-right-drawer-panel {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 420px;
+            height: 100vh;
+            background-color: var(--bg-card);
+            border-left: 1px solid var(--border);
+            z-index: 3000;
+            padding: 60px 50px;
+            box-shadow: -20px 0 60px rgba(0, 0, 0, 0.7);
+            transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .slide-right-drawer-panel.is-visible {
+            right: 0;
+        }
+
+        .drawer-close-btn {
+            align-self: flex-end;
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            margin-bottom: 50px;
+            line-height: 1;
+        }
+
+        .drawer-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-bottom: 50px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 40px;
+        }
+
+        .drawer-nav-links a {
+            color: var(--text-main);
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .drawer-nav-links a:hover {
+            color: var(--primary);
+            padding-left: 10px;
+        }
+
+        .drawer-dim-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(3, 6, 17, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 2900;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .drawer-dim-backdrop.is-visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* ==========================================================================
+           3. SPLIT HERO FRAME ARCHITECTURE (REF: IMAGE_8A4EF7.JPG)
+           ========================================================================== */
+        .careers-hero-split {
+            display: grid;
+            grid-template-columns: 1.10fr 0.90fr;
+            border-bottom: 1px solid var(--border);
+            background-color: var(--bg-dark);
+            align-items: stretch;
+        }
+
+        .hero-info-pane-left {
+            padding: 100px 60px 100px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .corporate-yellow-tagbox {
+            border: 3px solid var(--accent-yellow);
+            padding: 24px 30px;
+            margin-bottom: 40px;
+            max-width: fit-content;
+        }
+
+        .corporate-yellow-tagbox h5 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .corporate-yellow-tagbox h2 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1;
+            letter-spacing: -1px;
+            color: #ffffff;
+        }
+
+        .hero-info-pane-left p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: #cbd5e1;
+            margin-bottom: 25px;
+            max-width: 620px;
+        }
+
+        /* Photo Grid Assembly Right */
+        .hero-gallery-mesh-right {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            padding: 30px;
+            background-color: #040810;
+        }
+
+        .gallery-frame-node {
+            width: 100%;
+            height: 100%;
+            min-height: 240px;
+            overflow: hidden;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+        }
+
+        .gallery-frame-node img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-frame-node:hover img {
+            transform: scale(1.04);
+        }
+
+        /* ==========================================================================
+           4. VIEW JOB OPENINGS INTERACTIVE SYSTEM (REF: IMAGE_8A4BCF.JPG)
+           ========================================================================== */
+        .openings-trigger-strip {
+            padding: 60px 0;
+            background-color: var(--bg-deep);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .yellow-action-trigger-btn {
+            background-color: var(--accent-yellow);
+            color: #060c16;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            padding: 20px 45px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(255, 202, 40, 0.2);
+            text-transform: capitalize;
+        }
+
+        .yellow-action-trigger-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 202, 40, 0.4);
+        }
+
+        .dropdown-vacancies-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease;
+            background-color: #08101c;
+        }
+
+        .dropdown-vacancies-panel.is-expanded {
+            max-height: 800px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .vacancy-role-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 40px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .vacancy-role-row:last-child {
+            border-bottom: none;
+        }
+
+        .vacancy-meta h4 {
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+            color: #ffffff;
+        }
+
+        .vacancy-meta p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .apply-arrow-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .apply-arrow-link:hover {
+            padding-left: 5px;
+        }
+
+        /* ==========================================================================
+           5. LEGACY VALUE QUOTE BLOCK (REF: IMAGE_8A4ADF.JPG)
+           ========================================================================== */
+        .legacy-quote-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: 1px solid var(--border);
+            background-color: #09111d;
+            align-items: center;
+        }
+
+        .quote-content-pane-left {
+            padding: 80px 60px;
+        }
+
+        .quote-content-pane-left span {
+            color: var(--accent-yellow);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .quote-content-pane-left h2 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            line-height: 1.15;
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+
+        .quote-content-pane-left p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .quote-historical-frame-right {
+            width: 100%;
+            height: 100%;
+            min-height: 480px;
+            overflow: hidden;
+            border-left: 1px solid var(--border);
+        }
+
+        .quote-historical-frame-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(1) contrast(1.1);
+        }
+
+        /* ==========================================================================
+           6. PATHWAYS SUB-SYSTEM DIRECTION CARDS
+           ========================================================================== */
+        .pathways-section-header {
+            max-width: 800px;
+            margin-bottom: 60px;
+        }
+
+        .pathways-section-header h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .pathways-section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .pathways-layout-matrix {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .pathway-node-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 40px 35px;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        .pathway-node-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .pathway-node-card h4 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .pathway-node-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           7. RESTORED CONTACT STRIPS & MEGA FOOTERS
+           ========================================================================== */
+        .global-contact-ribbon {
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 40px 0;
+        }
+
+        .ribbon-container-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .ribbon-data-node {
+            flex: 1;
+            min-width: 280px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .ribbon-circle-icon {
+            background-color: rgba(255, 255, 255, 0.16);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .ribbon-data-node a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .mega-footer-section {
+            background-color: var(--bg-deep);
+            border-top: 1px solid var(--border);
+            padding: 100px 0;
+        }
+
+        .footer-system-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 60px;
+        }
+
+        .footer-data-col h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 35px;
+            color: var(--text-main);
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        .footer-data-col h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 30px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .footer-data-col p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .footer-data-col ul {
+            list-style: none;
+        }
+
+        .footer-data-col ul li {
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-data-col ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .footer-arrow {
+            color: var(--primary);
+            margin-right: 12px;
+            font-weight: bold;
+        }
+
+        .baseline-copyright-bar {
+            background-color: #02040a;
+            padding: 35px 0;
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        @media (max-width: 992px) {
+
+            .careers-hero-split,
+            .legacy-quote-section {
+                grid-template-columns: 1fr;
+            }
+
+            .quote-historical-frame-right,
+            .hero-gallery-mesh-right {
+                min-height: 350px;
+            }
+
+            .hero-info-pane-left {
+                padding: 60px 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .slide-right-drawer-panel {
+                width: 100%;
+                right: -100%;
+            }
+
+            .corporate-yellow-tagbox h2 {
+                font-size: 2.4rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="drawer-dim-backdrop" id="drawerBackdrop"></div>
+
+    <!-- Toggle Drawer Sidebar Panel -->
+    <div class="slide-right-drawer-panel" id="rightDrawerPanel">
+        <div class="drawer-close-btn" id="drawerCloseBtn">✕</div>
+     <nav class="drawer-nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="services.html">Our Services</a>
+    <a href="products.html">Our Products</a>
+    <a href="why-mkb.html">Why MKB <span>•</span></a>
+    <a href="faq.html">FAQ</a>
+    <a href="careers.html">Careers <span>•</span></a>
+    <!-- NEW LINK INSERTED HERE -->
+    <a href="team.html">Our Team <span>•</span></a> 
+    <a href="contact.html">Contact Us</a>
+</nav>
+
+    <!-- Master Header -->
+    <header class="site-header">
+        <div class="header-flex container">
+            <a href="index.html" class="logo">MKB <span>POWER</span></a>
+            <div class="nav-navbar-container">
+                <nav class="nav-navbar">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="services.html">Services</a>
+                    <a href="products.html">Our Products</a>
+                    <a href="contact.html">Contact Us</a>
+                </nav>
+                <div class="hamburger-menu-trigger" id="drawerOpenBtn">
+                    <div class="hamburger-icon-mesh"><span></span><span></span><span></span></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Split Hero Frame Section (Ref: image_8a4ef7.jpg) -->
+        <section class="careers-hero-split">
+            <div class="hero-info-pane-left">
+                <div class="corporate-yellow-tagbox">
+                    <h5>Careers at MKB Power</h5>
+                    <h2>The Job Is The Boss</h2>
+                </div>
+                <p>Here, you have one boss, and that’s the job. We’ve designed, constructed and delivered power
+                    substations and transmission networks across the state, serving enterprise facilities to communities
+                    that rely on uninterrupted infrastructure panels.</p>
+                <p>For us, respect and commitment are just as important as the concrete and steel. Passion is our
+                    legacy. It's the part of us that stays behind—the promise of a job well done.</p>
+            </div>
+
+            <div class="hero-gallery-mesh-right">
+                <div class="gallery-frame-node"><img
+                        src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=400&q=80"
+                        alt="Field Engineer"></div>
+                <div class="gallery-frame-node"><img
+                        src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=400&q=80"
+                        alt="Substation Project"></div>
+                <div class="gallery-frame-node"><img
+                        src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=400&q=80"
+                        alt="Tower Rigging"></div>
+                <div class="gallery-frame-node"><img
+                        src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=400&q=80"
+                        alt="Grid Setup"></div>
+            </div>
+        </section>
+
+        <!-- Dynamic Trigger Job Openings Module (Ref: image_8a4bcf.jpg) -->
+        <section class="openings-trigger-strip">
+            <div class="container">
+                <button class="yellow-action-trigger-btn" onclick="toggleVacanciesDropdown('mainDropdown')">View job
+                    openings</button>
+            </div>
+        </section>
+
+        <!-- Dropdown Vacancies Content Container Node -->
+        <div class="dropdown-vacancies-panel" id="mainDropdown">
+            <div class="container">
+                <div class="vacancy-role-row">
+                    <div class="vacancy-meta">
+                        <h4>Site Electrical Engineer (Turnkey Projects)</h4>
+                        <p>Patna Division Office • Full-Time Position</p>
+                    </div>
+                    <a href="contact.html" class="apply-arrow-link">Apply Now →</a>
+                </div>
+                <div class="vacancy-role-row">
+                    <div class="vacancy-meta">
+                        <h4>Industrial Estimator & Procurement Specialist</h4>
+                        <p>Kankarbagh Workshop • Full-Time Position</p>
+                    </div>
+                    <a href="contact.html" class="apply-arrow-link">Apply Now →</a>
+                </div>
+                <div class="vacancy-role-row">
+                    <div class="vacancy-meta">
+                        <h4>Substation Structural Rigging Supervisor</h4>
+                        <p>Regional Project Yards • Field Operations</p>
+                    </div>
+                    <a href="contact.html" class="apply-arrow-link">Apply Now →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Legacy Value Quote Structural Row (Ref: image_8a4adf.jpg) -->
+        <section class="legacy-quote-section">
+            <div class="quote-content-pane-left">
+                <span>Company Values</span>
+                <h2>“I’d rather string cables than eat.”</h2>
+                <p>Our founding execution teams meant what they said. They were so obsessed with doing a good job that
+                    sometimes they wouldn’t even stop to eat. That mentality keeps us grounded in our corporate
+                    parameters and core company values.</p>
+                <p>No matter what their job is, everyone at MKB Power has that drive, going above and beyond to ensure
+                    success on every infrastructure project loop. Because we love what we do, and we take pride in what
+                    we build.</p>
+            </div>
+            <div class="quote-historical-frame-right">
+                <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=90"
+                    alt="Historical Industrial Foundry Core">
+            </div>
+        </section>
+
+        <!-- Pathways Section Block Layout Frame -->
+        <section class="section-padding container">
+            <div class="pathways-section-header">
+                <span class="ui-tag">Choose your path</span>
+                <h2>Project Based Development</h2>
+                <p>Anyone can thrive at MKB Power. All they need is a willingness to work hard and learn. Join our job
+                    rotation program to see all the directions a career at MKB Power can take. Shadow teams on projects
+                    throughout the country and build essential skills across disciplines to learn what’s right for you.
+                </p>
+            </div>
+
+            <div class="pathways-layout-matrix">
+                <div class="pathway-node-card">
+                    <h4>Design</h4>
+                    <p>Designers are involved from day one, helping customers carry their vision through construction.
+                    </p>
+                </div>
+                <div class="pathway-node-card">
+                    <h4>Pre-Construction</h4>
+                    <p>As an estimator, you account for every nut, bolt, doorknob and light bulb to guarantee
+                        profitability and customer satisfaction.</p>
+                </div>
+                <div class="pathway-node-card">
+                    <h4>Engineering</h4>
+                    <p>Engineers are the link between our offices and job sites. You verify that what the designers
+                        propose can be executed by the construction team.</p>
+                </div>
+                <div class="pathway-node-card">
+                    <h4>Field Construction</h4>
+                    <p>Get your hands dirty. You work on-site to ensure the job is done safely, on-time and on-budget.
+                        During construction, the buck stops with you.</p>
+                </div>
+            </div>
+
+            <!-- Repeated Secondary View Openings Selector Hook -->
+            <button class="yellow-action-trigger-btn" onclick="toggleVacanciesDropdown('mainDropdown')">View job
+                openings</button>
+        </section>
+
+        <!-- Corporate Contact Ribbon Strips -->
+        <section class="global-contact-ribbon">
+            <div class="container ribbon-container-flex">
+                <div class="ribbon-data-node">
+                    <div class="ribbon-circle-icon">✉</div><a href="mailto:info@mkbpower.in">info@mkbpower.in</a>
+                </div>
+                <div class="ribbon-data-node">
+                    <div class="ribbon-circle-icon">📞</div><a href="tel:06122365515">0612 - 2365515</a>
+                </div>
+                <div class="ribbon-data-node">
+                    <div class="ribbon-circle-icon">🏠</div><span>Kankarbagh, Patna</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mega Corporate Footer System -->
+        <section class="mega-footer-section">
+            <div class="container footer-system-grid">
+                <div class="footer-data-col">
+                    <h4>Office Address</h4>
+                    <p style="color: var(--text-main); font-weight: 600;">U-454, P.C. COLONY, KANKARBAGH, PATNA-800020,
+                        BIHAR (INDIA).</p>
+                </div>
+                <div class="footer-data-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><span class="footer-arrow">&gt;</span><a href="services.html">EPC for Grid Substation</a>
+                        </li>
+                        <li><span class="footer-arrow">&gt;</span><a href="services.html">Transmission Line</a></li>
+                        <li><span class="footer-arrow">&gt;</span><a href="services.html">Associated Civil Works</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="footer-data-col">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><span class="footer-arrow">&gt;</span><a href="products.html">PSC Poles</a></li>
+                        <li><span class="footer-arrow">&gt;</span><a href="products.html">Fabrication &
+                                Galvanization</a></li>
+                    </ul>
+                </div>
+                <div class="footer-data-col">
+                    <h4>Get In Touch</h4>
+                    <ul>
+                        <li style="color: var(--text-muted); margin-bottom: 12px;"><span
+                                class="footer-arrow">📞</span>0612 - 2365515</li>
+                        <li style="color: var(--text-muted);"><span class="footer-arrow">✉</span>info@mkbpower.in</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="baseline-copyright-bar">
+        <div class="container">
+            <p>&copy; 2026 MKB Power Construction Pvt. Ltd. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Execution Engine -->
+    <script>
+        // Drawer Menu Interactions 
+        const openDrawerBtn = document.getElementById('drawerOpenBtn');
+        const closeDrawerBtn = document.getElementById('drawerCloseBtn');
+        const drawerPanel = document.getElementById('rightDrawerPanel');
+        const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+        openDrawerBtn.addEventListener('click', (e) => { e.stopPropagation(); drawerPanel.classList.add('is-visible'); drawerBackdrop.classList.add('is-visible'); });
+        closeDrawerBtn.addEventListener('click', () => { drawerPanel.classList.remove('is-visible'); drawerBackdrop.classList.remove('is-visible'); });
+        drawerBackdrop.addEventListener('click', () => { drawerPanel.classList.remove('is-visible'); drawerBackdrop.classList.remove('is-visible'); });
+
+        // Toggle Vacancies Panel Script 
+        function toggleVacanciesDropdown(id) {
+            const dropdown = document.getElementById(id);
+            dropdown.classList.toggle('is-expanded');
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | MKB Power Construction Pvt. Ltd.</title>
+    <style>
+        /* ==========================================================================
+           1. MASTER CORE CONFIGURATION & STYLING ARCHITECTURE
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        :root {
+            --primary: #ff5722;
+            --primary-glow: rgba(255, 87, 34, 0.4);
+            --bg-dark: #060c16;
+            --bg-deep: #03070f;
+            --bg-card: #0d1726;
+            --border: rgba(255, 255, 255, 0.07);
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        html,
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-stack);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .section-padding {
+            padding: 120px 0;
+        }
+
+        .ui-tag {
+            display: inline-block;
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .ui-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 25px;
+        }
+
+        /* ==========================================================================
+           2. NAVIGATION DECK
+           ========================================================================== */
+        .site-header {
+            background-color: rgba(6, 12, 22, 0.95);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(16px);
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px;
+            padding-left: 40px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-family: monospace;
+            flex-shrink: 0;
+        }
+
+        .logo span {
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .nav-navbar-container {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-grow: 1;
+            height: 100%;
+        }
+
+        .nav-navbar {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            margin-right: 45px;
+        }
+
+        @media (max-width: 1024px) {
+            .nav-navbar {
+                display: none;
+            }
+        }
+
+        .nav-navbar a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.25s ease;
+        }
+
+        .nav-navbar a:hover,
+        .nav-navbar a.active-link {
+            color: var(--primary);
+        }
+
+        .hamburger-menu-trigger {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 90px;
+            height: 90px;
+            background-color: transparent;
+            border-left: 1px solid var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .hamburger-icon-mesh {
+            width: 24px;
+            height: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .hamburger-icon-mesh span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .slide-right-drawer-panel {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 420px;
+            height: 100vh;
+            background-color: var(--bg-card);
+            border-left: 1px solid var(--border);
+            z-index: 3000;
+            padding: 60px 50px;
+            box-shadow: -20px 0 60px rgba(0, 0, 0, 0.7);
+            transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .slide-right-drawer-panel.is-visible {
+            right: 0;
+        }
+
+        .drawer-close-btn {
+            align-self: flex-end;
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            margin-bottom: 50px;
+            line-height: 1;
+        }
+
+        .drawer-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-bottom: 50px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 40px;
+        }
+
+        .drawer-nav-links a {
+            color: var(--text-main);
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .drawer-nav-links a:hover {
+            color: var(--primary);
+            padding-left: 10px;
+        }
+
+        .drawer-close-btn:hover {
+            color: var(--primary);
+        }
+
+        .drawer-dim-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(3, 6, 17, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 2900;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .drawer-dim-backdrop.is-visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* ==========================================================================
+           3. JOURNEY TIMELINE SLIDER ENGINE FIX
+           ========================================================================== */
+        .journey-timeline-block {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .timeline-navigation-bar {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-bottom: 45px;
+            padding-bottom: 20px;
+        }
+
+        .timeline-navigation-bar::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--border);
+            z-index: 1;
+        }
+
+        .timeline-node-dot {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            position: relative;
+            padding-bottom: 15px;
+            transition: var(--transition);
+            z-index: 5;
+        }
+
+        .timeline-node-dot::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--bg-card);
+            border: 2px solid var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .timeline-node-dot.is-active {
+            color: var(--primary);
+        }
+
+        .timeline-node-dot.is-active::after {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .timeline-switchable-pane {
+            min-height: 200px;
+        }
+
+        .timeline-switchable-pane p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .timeline-photo-viewport {
+            width: 100%;
+            height: 480px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .timeline-slide-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transform: scale(1.03);
+            transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 1;
+        }
+
+        .timeline-slide-img.is-visible {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 2;
+        }
+
+        /* ==========================================================================
+           4. ENRICHING LIVES SYSTEM 
+           ========================================================================== */
+        .enriching-overview-section {
+            background-color: var(--bg-deep);
+            border-bottom: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .enriching-facade-frame {
+            width: 100%;
+            height: 520px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .enriching-facade-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .enriching-content-panel h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 25px;
+            letter-spacing: -0.5px;
+        }
+
+        .enriching-content-panel p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.65;
+            margin-bottom: 40px;
+        }
+
+        .enriching-specification-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 45px;
+        }
+
+        .enriching-specification-list li {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            padding: 16px 24px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .enriching-specification-list li span {
+            color: var(--primary);
+            font-family: monospace;
+            font-weight: 900;
+        }
+
+        .start-project-cta-btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 16px 42px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 4px;
+            box-shadow: 0 6px 20px var(--primary-glow);
+            transition: var(--transition);
+        }
+
+        .start-project-cta-btn:hover {
+            background-color: #e44d1c;
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           5. INTERACTIVE INCREMENT METRICS ZONE (IMAGE_94C722.PNG DETECT)
+           ========================================================================== */
+        .free-consultation-banner {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            border-bottom: 1px solid var(--border);
+            background-color: #050b14;
+        }
+
+        .consultation-metrics-matrix {
+            padding: 90px 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .consultation-metric-node h3 {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--text-main);
+            line-height: 1;
+            margin-bottom: 10px;
+            font-family: monospace;
+        }
+
+        .consultation-metric-node h5 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        .consultation-metric-node p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .consultation-orange-action-panel {
+            background-color: var(--primary);
+            padding: 90px 70px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .consultation-orange-action-panel h2 {
+            font-size: 3.4rem;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            letter-spacing: -1px;
+        }
+
+        .consultation-orange-action-panel p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .consultation-white-cta-btn {
+            display: inline-block;
+            background-color: #ffffff;
+            color: var(--bg-dark);
+            padding: 18px 45px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 4px;
+            width: fit-content;
+            transition: var(--transition);
+        }
+
+        .consultation-white-cta-btn:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           6. NEW SLIDING REVIEW SECTION MODULE (IMAGE_94C325 & SCREENSHOT SLIDER)
+           ========================================================================== */
+        .reviews-carousel-section {
+            background-color: var(--bg-deep);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .reviews-header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+
+        .reviews-slider-viewport {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .reviews-slider-track {
+            display: flex;
+            gap: 30px;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
+        }
+
+        .review-card-frame {
+            flex: 0 0 100%;
+            background-color: #0b1424;
+            border: 1px solid var(--border);
+            padding: 60px;
+            border-radius: 8px;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+        }
+
+        .review-profile-side {
+            text-align: center;
+            min-width: 160px;
+        }
+
+        .review-profile-side img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 2px solid var(--primary);
+        }
+
+        .review-profile-side h4 {
+            font-size: 1.15rem;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .review-profile-side p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .review-content-side {
+            position: relative;
+        }
+
+        .review-star-row {
+            color: #ffca28;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .review-quote-text {
+            font-size: 1.6rem;
+            line-height: 1.5;
+            color: #e2e8f0;
+            font-weight: 500;
+        }
+
+        .reviews-controls {
+            display: flex;
+            gap: 15px;
+        }
+
+        .reviews-arrow-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            user-select: none;
+        }
+
+        .reviews-arrow-btn:hover {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* ==========================================================================
+           7. RESTORED CONTACT STPRIPS & MEGA FOOTERS REGISTER
+           ========================================================================== */
+        .global-contact-ribbon {
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 40px 0;
+        }
+
+        .ribbon-container-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .ribbon-data-node {
+            flex: 1;
+            min-width: 280px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .ribbon-circle-icon {
+            background-color: rgba(255, 255, 255, 0.16);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .ribbon-data-node a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .mega-footer-section {
+            background-color: var(--bg-deep);
+            border-top: 1px solid var(--border);
+            padding: 100px 0;
+        }
+
+        .footer-system-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 60px;
+        }
+
+        .footer-data-col h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 35px;
+            color: var(--text-main);
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        .footer-data-col h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 30px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .footer-data-col p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .footer-data-col ul {
+            list-style: none;
+        }
+
+        .footer-data-col ul li {
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-data-col ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .footer-arrow {
+            color: var(--primary);
+            margin-right: 12px;
+            font-weight: bold;
+        }
+
+        .baseline-copyright-bar {
+            background-color: #02040a;
+            padding: 35px 0;
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        @media (max-width: 992px) {
+
+            .journey-timeline-block,
+            .enriching-overview-section,
+            .free-consultation-banner {
+                grid-template-columns: 1fr;
+            }
+
+            .enriching-facade-frame,
+            .timeline-photo-viewport {
+                height: 360px;
+            }
+
+            .consultation-metrics-matrix,
+            .consultation-orange-action-panel {
+                padding: 60px 40px;
+            }
+
+            .review-card-frame {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="drawer-dim-backdrop" id="drawerBackdrop"></div>
+
+    <div class="slide-right-drawer-panel" id="rightDrawerPanel">
+        <div class="drawer-close-btn" id="drawerCloseBtn">✕</div>
+        <nav class="drawer-nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="services.html">Our Services</a>
+    <a href="products.html">Our Products</a>
+    <a href="why-mkb.html">Why MKB <span>•</span></a>
+    <a href="faq.html">FAQ</a>
+    <a href="careers.html">Careers <span>•</span></a>
+    <!-- NEW LINK INSERTED HERE -->
+    <a href="team.html">Our Team <span>•</span></a> 
+    <a href="contact.html">Contact Us</a>
+</nav>
+    </div>
+
+    <header class="site-header">
+        <div class="header-flex container">
+            <a href="index.html" class="logo">MKB <span>POWER</span></a>
+            <div class="nav-navbar-container">
+                <nav class="nav-navbar">
+                    <a href="index.html">Home</a>
+                    <a href="about.html" class="active-link">About Us</a>
+                    <a href="services.html">Services</a>
+                    <a href="products.html">Our Products</a>
+                    <a href="contact.html">Contact Us</a>
+                </nav>
+                <div class="hamburger-menu-trigger" id="drawerOpenBtn">
+                    <div class="hamburger-icon-mesh"><span></span><span></span><span></span></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Title Header -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-container-inner">
+                    <span class="ui-tag">Corporate Profile</span>
+                    <h1>About Our Legacy</h1>
+                    <p class="hero-paragraph">Class-I certified turnkey infrastructure development operations managed
+                        cleanly from our regional operations headquarters.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Timeline System Fixed Structure -->
+        <section class="section-padding container journey-timeline-block">
+            <div>
+                <h2 class="ui-title">Timeless Journey of Crafting Excellence in Construction</h2>
+
+                <div class="timeline-navigation-bar">
+                    <div class="timeline-node-dot is-active" data-year="2014">2014</div>
+                    <div class="timeline-node-dot" data-year="2016">2016</div>
+                    <div class="timeline-node-dot" data-year="2020">2020</div>
+                    <div class="timeline-node-dot" data-year="2024">2024</div>
+                    <div class="timeline-node-dot" data-year="2026">2026</div>
+                </div>
+
+                <div class="timeline-switchable-pane" id="timelineTextContainer">
+                    <p><strong>2014 — Corporate Foundation:</strong> MKB Power was started and initiated regional
+                        materials procurement handling small-scale infrastructure casting configurations cleanly within
+                        Bihar parameters.</p>
+                </div>
+            </div>
+
+            <div class="timeline-photo-viewport">
+                <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=90"
+                    id="slide-2014" class="timeline-slide-img is-visible" alt="2014 Operations">
+                <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=90"
+                    id="slide-2016" class="timeline-slide-img" alt="2016 Operations">
+                <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=600&q=90"
+                    id="slide-2020" class="timeline-slide-img" alt="2020 Operations">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=90"
+                    id="slide-2024" class="timeline-slide-img" alt="2024 Operations">
+                <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=600&q=90"
+                    id="slide-2026" class="timeline-slide-img" alt="2026 Operations">
+            </div>
+        </section>
+
+        <!-- Enriching Lives Section Module -->
+        <section class="section-padding container enriching-overview-section">
+            <div class="enriching-facade-frame">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=90"
+                    alt="Architectural Structural Blueprint Facade">
+            </div>
+            <div class="enriching-content-panel">
+                <h2>Enriching Lives with Constr<br>Partner in Construction</h2>
+                <p>We believe construction is more than building structures; it's about creating spaces that inspire and
+                    enrich lives. Our skilled professionals bring comprehensive technical expertise and a passion for
+                    excellence to every project boundary.</p>
+                <ul class="enriching-specification-list">
+                    <li><span>1.</span> Resistant Construction</li>
+                    <li><span>2.</span> Commercial Construction</li>
+                    <li><span>3.</span> Infrastructure Construction</li>
+                </ul>
+                <a href="contact.html" class="start-project-cta-btn">Start project</a>
+            </div>
+        </section>
+
+        <!-- Fixed Live Counters Zone Frame -->
+        <section class="free-consultation-banner" id="consultObserverZone">
+            <div class="consultation-metrics-matrix">
+                <div class="consultation-metric-node">
+                    <h3 class="counter-number-value" data-target="50" data-suffix="k">0</h3>
+                    <h5>Happy Customers</h5>
+                    <p>We believe construction is more than building structures.</p>
+                </div>
+                <div class="consultation-metric-node">
+                    <h3 class="counter-number-value" data-target="50" data-suffix="+">0</h3>
+                    <h5>Awards Achievement</h5>
+                    <p>We believe construction is more than building structures.</p>
+                </div>
+                <div class="consultation-metric-node">
+                    <h3 class="counter-number-value" data-target="126" data-suffix="+">0</h3>
+                    <h5>Projects Completed</h5>
+                    <p>We believe construction is more than building structures.</p>
+                </div>
+                <div class="consultation-metric-node">
+                    <h3 class="counter-number-value" data-target="32" data-suffix="+">0</h3>
+                    <h5>On-Going Projects</h5>
+                    <p>We believe construction is more than building structures.</p>
+                </div>
+            </div>
+            <div class="consultation-orange-action-panel">
+                <h2>Get a Free<br>Consultation<br>Today!</h2>
+                <p>Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit...</p>
+                <a href="contact.html" class="consultation-white-cta-btn">Contact Us</a>
+            </div>
+        </section>
+
+        <!-- Slidable Reviews Carousel Section -->
+        <section class="section-padding reviews-carousel-section">
+            <div class="container">
+                <div class="reviews-header-flex">
+                    <div>
+                        <span class="ui-tag">Testimonials</span>
+                        <h2 class="ui-title" style="margin-bottom:0;">What Our Clients Say</h2>
+                    </div>
+                    <div class="reviews-controls">
+                        <div class="reviews-arrow-btn" id="reviewPrev">&#8592;</div>
+                        <div class="reviews-arrow-btn" id="reviewNext">&#8594;</div>
+                    </div>
+                </div>
+
+                <div class="reviews-slider-viewport">
+                    <div class="reviews-slider-track" id="reviewsTrack">
+                        <!-- Card 1 (image_94c325.png Architecture) -->
+                        <div class="review-card-frame">
+                            <div class="review-profile-side">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80"
+                                    alt="Sarah Johnson Profile">
+                                <h4>Sarah Johnson</h4>
+                                <p>Los Angeles, CA</p>
+                            </div>
+                            <div class="review-content-side">
+                                <div class="review-star-row">★★★★★</div>
+                                <p class="review-quote-text">"We were incredibly impressed with work on our project.
+                                    They were professional, efficient, and delivered a high-quality product on time and
+                                    within budget. We would definitely recommend them to others. Definitely recommend
+                                    them."</p>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 (Screenshot 2026-06-17 124740.png Architecture) -->
+                        <div class="review-card-frame">
+                            <div class="review-profile-side">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80"
+                                    alt="Mandeep Kumar Profile">
+                                <h4>Mandeep Kumar</h4>
+                                <p>Local Guide • 38 reviews</p>
+                            </div>
+                            <div class="review-content-side">
+                                <div class="review-star-row">★★★★★</div>
+                                <p class="review-quote-text">"Very good company for all transmission's electrical and
+                                    civil works also."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESTORED GLOBAL CONTACT MATRIX RIBBON STRIP -->
+        <section class="global-contact-ribbon">
+            <div class="container ribbon-container-flex">
+                <div class="ribbon-data-node">
+                    <div class="ribbon-circle-icon">✉</div>
+                    <a href="mailto:info@mkbpower.in">info@mkbpower.in</a>
+                </div>
+                <div class="ribbon-data-node">
+                    <div class="ribbon-circle-icon">📞</div>
+                    <a href="tel:06122365515">0612 - 2365515</a>
+                </div>
+                <div class="ribbon-data-node">
+                    <div class="ribbon-circle-icon">🏠</div>
+                    <span>Kankarbagh, Patna</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESTORED MEGA CORPORATE FOOTER -->
+        <section class="mega-footer-section">
+            <div class="container footer-system-grid">
+                <div class="footer-data-col">
+                    <h4>Office Address</h4>
+                    <p style="color: var(--text-main); font-weight: 600;">U-454, P.C. COLONY, KANKARBAGH, PATNA-800020,
+                        BIHAR (INDIA).</p>
+                </div>
+                <div class="footer-data-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><span class="footer-arrow">&gt;</span><a href="services.html">EPC for Grid Substation</a>
+                        </li>
+                        <li><span class="footer-arrow">&gt;</span><a href="services.html">Transmission Line</a></li>
+                        <li><span class="footer-arrow">&gt;</span><a href="services.html">Associated Civil Works</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="footer-data-col">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><span class="footer-arrow">&gt;</span><a href="products.html">PSC Poles</a></li>
+                        <li><span class="footer-arrow">&gt;</span><a href="products.html">Fabrication &
+                                Galvanization</a></li>
+                    </ul>
+                </div>
+                <div class="footer-data-col">
+                    <h4>Get In Touch</h4>
+                    <ul>
+                        <li style="color: var(--text-muted); margin-bottom: 12px;"><span
+                                class="footer-arrow">📞</span>0612 - 2365515</li>
+                        <li style="color: var(--text-muted);"><span class="footer-arrow">✉</span>info@mkbpower.in</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="baseline-copyright-bar">
+        <div class="container">
+            <p>&copy; 2026 MKB Power Construction Pvt. Ltd. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Comprehensive Operational Script Register -->
+    <script>
+        // Drawer Menu Controls
+        const openDrawerBtn = document.getElementById('drawerOpenBtn');
+        const closeDrawerBtn = document.getElementById('drawerCloseBtn');
+        const drawerPanel = document.getElementById('rightDrawerPanel');
+        const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+        openDrawerBtn.addEventListener('click', (e) => { e.stopPropagation(); drawerPanel.classList.add('is-visible'); drawerBackdrop.classList.add('is-visible'); });
+        closeDrawerBtn.addEventListener('click', () => { drawerPanel.classList.remove('is-visible'); drawerBackdrop.classList.remove('is-visible'); });
+        drawerBackdrop.addEventListener('click', () => { drawerPanel.classList.remove('is-visible'); drawerBackdrop.classList.remove('is-visible'); });
+
+        // --- 1. Timeline Selector Switch Engine ---
+        const timelineData = {
+            '2014': '<strong>2014 — Corporate Foundation:</strong> MKB Power was started and initiated regional materials procurement handling small-scale infrastructure casting configurations cleanly within Bihar parameters.',
+            '2016': '<strong>2016 — Fabrication Plant Scaling:</strong> Expanded dedicated operations setup building pre-stressed concrete component foundries and manufacturing native supply corridors internally.',
+            '2020': '<strong>2020 — Grid Substation Class-I Certification:</strong> Secured premier licensing, empowering the organization to design, structure, and erect massive high-voltage turnkey switchyard plants.',
+            '2024': '<strong>2024 — Multi-Sector Expansion:</strong> Extended logistics reach across cross-terrain corridors, integrating high-capacity overhead lattice utility networks smoothly.',
+            '2026': '<strong>2026 — Present Leadership:</strong> Spearheading national transmission infrastructure integration as the leading corporate EPC constructor engineering stable power growth fields.'
+        };
+
+        document.querySelectorAll('.timeline-node-dot').forEach(node => {
+            node.addEventListener('click', function () {
+                document.querySelectorAll('.timeline-node-dot').forEach(dot => dot.classList.remove('is-active'));
+                this.classList.add('is-active');
+
+                const selectedYear = this.getAttribute('data-year');
+                document.getElementById('timelineTextContainer').innerHTML = `<p>${timelineData[selectedYear]}</p>`;
+
+                document.querySelectorAll('.timeline-slide-img').forEach(img => img.classList.remove('is-visible'));
+                document.getElementById(`slide-${selectedYear}`).classList.add('is-visible');
+            });
+        });
+
+        // --- 2. Live Increment Metrics Counter Engine ---
+        function runCounters() {
+            document.querySelectorAll('.counter-number-value').forEach(node => {
+                const targetMax = parseInt(node.getAttribute('data-target'), 10);
+                const suffix = node.getAttribute('data-suffix') || '';
+                let currentVal = 0;
+                const incrementStep = Math.ceil(targetMax / 40);
+
+                const countCycle = setInterval(() => {
+                    currentVal += incrementStep;
+                    if (currentVal >= targetMax) {
+                        node.innerText = targetMax + suffix;
+                        clearInterval(countCycle);
+                    } else {
+                        node.innerText = currentVal + suffix;
+                    }
+                }, 30);
+            });
+        }
+
+        const observerTarget = document.getElementById('consultObserverZone');
+        if (observerTarget) {
+            const viewportObserver = new IntersectionObserver((entries, observerInstance) => {
+                if (entries[0].isIntersecting) {
+                    runCounters();
+                    observerInstance.disconnect();
+                }
+            }, { threshold: 0.15 });
+            viewportObserver.observe(observerTarget);
+        }
+
+        // --- 3. Review Carousel Slider Control Script ---
+        const reviewsTrack = document.getElementById('reviewsTrack');
+        const reviewNext = document.getElementById('reviewNext');
+        const reviewPrev = document.getElementById('reviewPrev');
+        let currentReviewIdx = 0;
+
+        function updateReviewsPosition() {
+            const reviewCards = document.querySelectorAll('.review-card-frame');
+            if (reviewCards.length === 0) return;
+            const offsetWidth = reviewCards[0].offsetWidth + 30;
+            reviewsTrack.style.transform = `translateX(-${currentReviewIdx * offsetWidth}px)`;
+        }
+
+        reviewNext.addEventListener('click', () => {
+            const totalReviews = document.querySelectorAll('.review-card-frame').length;
+            if (currentReviewIdx < totalReviews - 1) {
+                currentReviewIdx++;
+                updateReviewsPosition();
+            }
+        });
+
+        reviewPrev.addEventListener('click', () => {
+            if (currentReviewIdx > 0) {
+                currentReviewIdx--;
+                updateReviewsPosition();
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            currentReviewIdx = 0;
+            reviewsTrack.style.transform = 'translateX(0px)';
+        });
+    </script>
+</body>
+
+</html>
